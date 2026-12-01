@@ -95,59 +95,6 @@ func (NodePool_State) EnumDescriptor() ([]byte, []int) {
 	return file_cbws_kubernetes_v1alpha1_nodepool_proto_rawDescGZIP(), []int{0, 0}
 }
 
-// A feature of the agent that can be switched off.
-type NodePool_ComputeAgent_Feature int32
-
-const (
-	// Not a feature. Refused.
-	NodePool_ComputeAgent_FEATURE_UNSPECIFIED NodePool_ComputeAgent_Feature = 0
-	// Running commands on the node, which logging in to it through the agent needs.
-	NodePool_ComputeAgent_FEATURE_EXEC NodePool_ComputeAgent_Feature = 1
-	// Forwarding connections to ports on the node's loopback.
-	NodePool_ComputeAgent_FEATURE_FORWARD NodePool_ComputeAgent_Feature = 2
-)
-
-// Enum value maps for NodePool_ComputeAgent_Feature.
-var (
-	NodePool_ComputeAgent_Feature_name = map[int32]string{
-		0: "FEATURE_UNSPECIFIED",
-		1: "FEATURE_EXEC",
-		2: "FEATURE_FORWARD",
-	}
-	NodePool_ComputeAgent_Feature_value = map[string]int32{
-		"FEATURE_UNSPECIFIED": 0,
-		"FEATURE_EXEC":        1,
-		"FEATURE_FORWARD":     2,
-	}
-)
-
-func (x NodePool_ComputeAgent_Feature) Enum() *NodePool_ComputeAgent_Feature {
-	p := new(NodePool_ComputeAgent_Feature)
-	*p = x
-	return p
-}
-
-func (x NodePool_ComputeAgent_Feature) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (NodePool_ComputeAgent_Feature) Descriptor() protoreflect.EnumDescriptor {
-	return file_cbws_kubernetes_v1alpha1_nodepool_proto_enumTypes[1].Descriptor()
-}
-
-func (NodePool_ComputeAgent_Feature) Type() protoreflect.EnumType {
-	return &file_cbws_kubernetes_v1alpha1_nodepool_proto_enumTypes[1]
-}
-
-func (x NodePool_ComputeAgent_Feature) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use NodePool_ComputeAgent_Feature.Descriptor instead.
-func (NodePool_ComputeAgent_Feature) EnumDescriptor() ([]byte, []int) {
-	return file_cbws_kubernetes_v1alpha1_nodepool_proto_rawDescGZIP(), []int{0, 2, 0}
-}
-
 // A set of identical worker nodes within a cluster.
 //
 // A node pool has a lifecycle of its own: it is created, resized and removed independently of
@@ -521,78 +468,11 @@ func (x *NodePool_NodeStatus) GetDrainStalled() int32 {
 	return 0
 }
 
-// How the compute agent runs on a pool's nodes.
-type NodePool_ComputeAgent struct {
-	state protoimpl.MessageState `protogen:"open.v1"`
-	// Whether the pool's nodes run the agent. The other fields are refused while it is off,
-	// since they would have no effect.
-	Enabled bool `protobuf:"varint,1,opt,name=enabled,proto3" json:"enabled,omitempty"`
-	// The features of the agent to switch off. Every feature is on unless named here.
-	DisabledFeatures []NodePool_ComputeAgent_Feature `protobuf:"varint,2,rep,packed,name=disabled_features,json=disabledFeatures,proto3,enum=cbws.kubernetes.v1alpha1.NodePool_ComputeAgent_Feature" json:"disabled_features,omitempty"`
-	// Whether the agent sends the node's journal and kernel log to the logging of the
-	// cluster's project, as the pool's service account. Off unless set, and refused while the
-	// pool has no service account, since the node would have no identity to send them as.
-	MachineLogs   bool `protobuf:"varint,3,opt,name=machine_logs,json=machineLogs,proto3" json:"machine_logs,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
-}
-
-func (x *NodePool_ComputeAgent) Reset() {
-	*x = NodePool_ComputeAgent{}
-	mi := &file_cbws_kubernetes_v1alpha1_nodepool_proto_msgTypes[3]
-	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-	ms.StoreMessageInfo(mi)
-}
-
-func (x *NodePool_ComputeAgent) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*NodePool_ComputeAgent) ProtoMessage() {}
-
-func (x *NodePool_ComputeAgent) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_kubernetes_v1alpha1_nodepool_proto_msgTypes[3]
-	if x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use NodePool_ComputeAgent.ProtoReflect.Descriptor instead.
-func (*NodePool_ComputeAgent) Descriptor() ([]byte, []int) {
-	return file_cbws_kubernetes_v1alpha1_nodepool_proto_rawDescGZIP(), []int{0, 2}
-}
-
-func (x *NodePool_ComputeAgent) GetEnabled() bool {
-	if x != nil {
-		return x.Enabled
-	}
-	return false
-}
-
-func (x *NodePool_ComputeAgent) GetDisabledFeatures() []NodePool_ComputeAgent_Feature {
-	if x != nil {
-		return x.DisabledFeatures
-	}
-	return nil
-}
-
-func (x *NodePool_ComputeAgent) GetMachineLogs() bool {
-	if x != nil {
-		return x.MachineLogs
-	}
-	return false
-}
-
 var File_cbws_kubernetes_v1alpha1_nodepool_proto protoreflect.FileDescriptor
 
 const file_cbws_kubernetes_v1alpha1_nodepool_proto_rawDesc = "" +
 	"\n" +
-	"'cbws/kubernetes/v1alpha1/nodepool.proto\x12\x18cbws.kubernetes.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\"\xf0\v\n" +
+	"'cbws/kubernetes/v1alpha1/nodepool.proto\x12\x18cbws.kubernetes.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\"\xdf\t\n" +
 	"\bNodePool\x12\x18\n" +
 	"\x04name\x18\x01 \x01(\tB\x04\xe2A\x01\x05R\x04name\x12\x1c\n" +
 	"\x06parent\x18\x02 \x01(\tB\x04\xe2A\x01\x03R\x06parent\x12J\n" +
@@ -625,15 +505,7 @@ const file_cbws_kubernetes_v1alpha1_nodepool_proto_rawDesc = "" +
 	"\bdraining\x18\x05 \x01(\x05B\x04\xe2A\x01\x03R\bdraining\x12)\n" +
 	"\rdrain_stalled\x18\x06 \x01(\x05B\x04\xe2A\x01\x03R\fdrainStalledB\n" +
 	"\n" +
-	"\b_desired\x1a\x8e\x02\n" +
-	"\fComputeAgent\x12\x1e\n" +
-	"\aenabled\x18\x01 \x01(\bB\x04\xe2A\x01\x01R\aenabled\x12j\n" +
-	"\x11disabled_features\x18\x02 \x03(\x0e27.cbws.kubernetes.v1alpha1.NodePool.ComputeAgent.FeatureB\x04\xe2A\x01\x01R\x10disabledFeatures\x12'\n" +
-	"\fmachine_logs\x18\x03 \x01(\bB\x04\xe2A\x01\x01R\vmachineLogs\"I\n" +
-	"\aFeature\x12\x17\n" +
-	"\x13FEATURE_UNSPECIFIED\x10\x00\x12\x10\n" +
-	"\fFEATURE_EXEC\x10\x01\x12\x13\n" +
-	"\x0fFEATURE_FORWARD\x10\x02\"\x85\x01\n" +
+	"\b_desired\"\x85\x01\n" +
 	"\x05State\x12\x15\n" +
 	"\x11STATE_UNSPECIFIED\x10\x00\x12\x16\n" +
 	"\x12STATE_PROVISIONING\x10\x01\x12\x10\n" +
@@ -656,26 +528,23 @@ func file_cbws_kubernetes_v1alpha1_nodepool_proto_rawDescGZIP() []byte {
 	return file_cbws_kubernetes_v1alpha1_nodepool_proto_rawDescData
 }
 
-var file_cbws_kubernetes_v1alpha1_nodepool_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
-var file_cbws_kubernetes_v1alpha1_nodepool_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_cbws_kubernetes_v1alpha1_nodepool_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
+var file_cbws_kubernetes_v1alpha1_nodepool_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
 var file_cbws_kubernetes_v1alpha1_nodepool_proto_goTypes = []any{
-	(NodePool_State)(0),                // 0: cbws.kubernetes.v1alpha1.NodePool.State
-	(NodePool_ComputeAgent_Feature)(0), // 1: cbws.kubernetes.v1alpha1.NodePool.ComputeAgent.Feature
-	(*NodePool)(nil),                   // 2: cbws.kubernetes.v1alpha1.NodePool
-	(*NodePool_Autoscaling)(nil),       // 3: cbws.kubernetes.v1alpha1.NodePool.Autoscaling
-	(*NodePool_NodeStatus)(nil),        // 4: cbws.kubernetes.v1alpha1.NodePool.NodeStatus
-	(*NodePool_ComputeAgent)(nil),      // 5: cbws.kubernetes.v1alpha1.NodePool.ComputeAgent
+	(NodePool_State)(0),          // 0: cbws.kubernetes.v1alpha1.NodePool.State
+	(*NodePool)(nil),             // 1: cbws.kubernetes.v1alpha1.NodePool
+	(*NodePool_Autoscaling)(nil), // 2: cbws.kubernetes.v1alpha1.NodePool.Autoscaling
+	(*NodePool_NodeStatus)(nil),  // 3: cbws.kubernetes.v1alpha1.NodePool.NodeStatus
 }
 var file_cbws_kubernetes_v1alpha1_nodepool_proto_depIdxs = []int32{
-	3, // 0: cbws.kubernetes.v1alpha1.NodePool.autoscaling:type_name -> cbws.kubernetes.v1alpha1.NodePool.Autoscaling
+	2, // 0: cbws.kubernetes.v1alpha1.NodePool.autoscaling:type_name -> cbws.kubernetes.v1alpha1.NodePool.Autoscaling
 	0, // 1: cbws.kubernetes.v1alpha1.NodePool.state:type_name -> cbws.kubernetes.v1alpha1.NodePool.State
-	4, // 2: cbws.kubernetes.v1alpha1.NodePool.node_status:type_name -> cbws.kubernetes.v1alpha1.NodePool.NodeStatus
-	1, // 3: cbws.kubernetes.v1alpha1.NodePool.ComputeAgent.disabled_features:type_name -> cbws.kubernetes.v1alpha1.NodePool.ComputeAgent.Feature
-	4, // [4:4] is the sub-list for method output_type
-	4, // [4:4] is the sub-list for method input_type
-	4, // [4:4] is the sub-list for extension type_name
-	4, // [4:4] is the sub-list for extension extendee
-	0, // [0:4] is the sub-list for field type_name
+	3, // 2: cbws.kubernetes.v1alpha1.NodePool.node_status:type_name -> cbws.kubernetes.v1alpha1.NodePool.NodeStatus
+	3, // [3:3] is the sub-list for method output_type
+	3, // [3:3] is the sub-list for method input_type
+	3, // [3:3] is the sub-list for extension type_name
+	3, // [3:3] is the sub-list for extension extendee
+	0, // [0:3] is the sub-list for field type_name
 }
 
 func init() { file_cbws_kubernetes_v1alpha1_nodepool_proto_init() }
@@ -689,8 +558,8 @@ func file_cbws_kubernetes_v1alpha1_nodepool_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cbws_kubernetes_v1alpha1_nodepool_proto_rawDesc), len(file_cbws_kubernetes_v1alpha1_nodepool_proto_rawDesc)),
-			NumEnums:      2,
-			NumMessages:   4,
+			NumEnums:      1,
+			NumMessages:   3,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
