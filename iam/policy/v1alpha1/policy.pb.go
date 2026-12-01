@@ -7,6 +7,7 @@
 package v1alpha1
 
 import (
+	expr "google.golang.org/genproto/googleapis/type/expr"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	reflect "reflect"
@@ -140,7 +141,59 @@ type Binding struct {
 	// A member whose email address is unknown, or whose kind does not match
 	// its prefix, fails with FAILED_PRECONDITION. Any other form fails with
 	// INVALID_ARGUMENT.
-	Members       []string `protobuf:"bytes,2,rep,name=members,proto3" json:"members,omitempty"`
+	Members []string `protobuf:"bytes,2,rep,name=members,proto3" json:"members,omitempty"`
+	// A condition that limits when the binding grants its role. The binding
+	// applies to a permission check only when `condition.expression`, a CEL
+	// expression, evaluates to `true` for that check. A condition never adds
+	// permissions that the role does not have.
+	//
+	// A binding without a condition grants its role unconditionally.
+	//
+	// The expression can use these variables:
+	//
+	//   - `request.time` (timestamp): when the check is made, such as
+	//     `request.time < timestamp("2027-01-01T00:00:00Z")`.
+	//   - `principal` (string): the identity being checked. For a user or a
+	//     service account it is its unique ID, a lowercase UUID. For a
+	//     federated workload it is
+	//     `sts.cbws.cloud/projects/{project}/workloadIdentityPools/{pool}/subject/{subject}`.
+	//   - `resource.name` (string): the full resource name of the resource
+	//     being checked, such as
+	//     `//compute.cbws.cloud/projects/my-project/machines/my-machine`. The
+	//     resource can be the one the policy is on or one under it, so
+	//     `resource.name.startsWith(...)` limits a binding to part of what the
+	//     policy reaches.
+	//   - `resource.service` (string): the service part of `resource.name`,
+	//     such as `compute.cbws.cloud`.
+	//   - `resource.type` (string): the type of the resource, such as
+	//     `compute.cbws.cloud/Machine`. Empty for a resource whose service does
+	//     not record it.
+	//   - `resource.attributes` (map of string to string): facts that the
+	//     resource's service records about it. Empty for a resource whose
+	//     service records none.
+	//   - `workload.attributes` (map of string to string): for a federated
+	//     workload, the attributes that its workload identity provider's
+	//     attribute mapping produced. Empty for any other identity, and for a
+	//     check made for a service account that the workload acts as.
+	//
+	// Test a map key with `in` before you read it, such as
+	// `"env" in workload.attributes && workload.attributes["env"] == "prod"`.
+	// Reading a key that is not there is an error, and an error denies.
+	//
+	// A set refuses with INVALID_ARGUMENT a condition whose expression is
+	// empty, longer than 1024 bytes, does not compile, or does not return
+	// a boolean, and one that sets `location`. `title` is at most 255
+	// characters and `description` at most 1024. An expression that is too
+	// costly to evaluate is refused too.
+	//
+	// A policy that is read back includes the condition of each binding that
+	// has one. When a set carries no binding with a condition, the stored
+	// bindings that have one are kept, and the set replaces only the bindings
+	// without one. A client that does not know this field can therefore write
+	// back a policy without removing a condition or the binding it limits.
+	// When a set carries at least one binding with a condition, it replaces
+	// every binding, with or without a condition.
+	Condition     *expr.Expr `protobuf:"bytes,4,opt,name=condition,proto3" json:"condition,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -196,18 +249,26 @@ func (x *Binding) GetMembers() []string {
 	return nil
 }
 
+func (x *Binding) GetCondition() *expr.Expr {
+	if x != nil {
+		return x.Condition
+	}
+	return nil
+}
+
 var File_cbws_iam_policy_v1alpha1_policy_proto protoreflect.FileDescriptor
 
 const file_cbws_iam_policy_v1alpha1_policy_proto_rawDesc = "" +
 	"\n" +
-	"%cbws/iam/policy/v1alpha1/policy.proto\x12\x18cbws.iam.policy.v1alpha1\"[\n" +
+	"%cbws/iam/policy/v1alpha1/policy.proto\x12\x18cbws.iam.policy.v1alpha1\x1a\x16google/type/expr.proto\"[\n" +
 	"\x06Policy\x12=\n" +
 	"\bbindings\x18\x04 \x03(\v2!.cbws.iam.policy.v1alpha1.BindingR\bbindings\x12\x12\n" +
-	"\x04etag\x18\x03 \x01(\fR\x04etag\"Y\n" +
+	"\x04etag\x18\x03 \x01(\fR\x04etag\"\x8a\x01\n" +
 	"\aBinding\x12\x12\n" +
 	"\x04role\x18\x01 \x01(\tR\x04role\x12 \n" +
 	"\vdescription\x18\x03 \x01(\tR\vdescription\x12\x18\n" +
-	"\amembers\x18\x02 \x03(\tR\amembersB\xd5\x01\n" +
+	"\amembers\x18\x02 \x03(\tR\amembers\x12/\n" +
+	"\tcondition\x18\x04 \x01(\v2\x11.google.type.ExprR\tconditionB\xd5\x01\n" +
 	"\x1ccom.cbws.iam.policy.v1alpha1B\vPolicyProtoP\x01Z%go.cbws.cloud/api/iam/policy/v1alpha1\xa2\x02\x03CIP\xaa\x02\x18Cbws.Iam.Policy.V1alpha1\xca\x02\x18Cbws\\Iam\\Policy\\V1alpha1\xe2\x02$Cbws\\Iam\\Policy\\V1alpha1\\GPBMetadata\xea\x02\x1bCbws::Iam::Policy::V1alpha1b\x06proto3"
 
 var (
@@ -224,16 +285,18 @@ func file_cbws_iam_policy_v1alpha1_policy_proto_rawDescGZIP() []byte {
 
 var file_cbws_iam_policy_v1alpha1_policy_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
 var file_cbws_iam_policy_v1alpha1_policy_proto_goTypes = []any{
-	(*Policy)(nil),  // 0: cbws.iam.policy.v1alpha1.Policy
-	(*Binding)(nil), // 1: cbws.iam.policy.v1alpha1.Binding
+	(*Policy)(nil),    // 0: cbws.iam.policy.v1alpha1.Policy
+	(*Binding)(nil),   // 1: cbws.iam.policy.v1alpha1.Binding
+	(*expr.Expr)(nil), // 2: google.type.Expr
 }
 var file_cbws_iam_policy_v1alpha1_policy_proto_depIdxs = []int32{
 	1, // 0: cbws.iam.policy.v1alpha1.Policy.bindings:type_name -> cbws.iam.policy.v1alpha1.Binding
-	1, // [1:1] is the sub-list for method output_type
-	1, // [1:1] is the sub-list for method input_type
-	1, // [1:1] is the sub-list for extension type_name
-	1, // [1:1] is the sub-list for extension extendee
-	0, // [0:1] is the sub-list for field type_name
+	2, // 1: cbws.iam.policy.v1alpha1.Binding.condition:type_name -> google.type.Expr
+	2, // [2:2] is the sub-list for method output_type
+	2, // [2:2] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_cbws_iam_policy_v1alpha1_policy_proto_init() }
