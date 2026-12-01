@@ -7,9 +7,12 @@
 package v1alpha1
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
 	reflect "reflect"
+	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -20,20 +23,935 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// The request to list the workload identity pools of a project.
+type ListWorkloadIdentityPoolsRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The project, such as `projects/my-project`.
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// Optional. The most pools to return, at most 100. Zero means 50.
+	PageSize int32 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Optional. The `next_page_token` of the previous page.
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Optional. Whether to list deleted pools too.
+	ShowDeleted   bool `protobuf:"varint,4,opt,name=show_deleted,json=showDeleted,proto3" json:"show_deleted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorkloadIdentityPoolsRequest) Reset() {
+	*x = ListWorkloadIdentityPoolsRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorkloadIdentityPoolsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorkloadIdentityPoolsRequest) ProtoMessage() {}
+
+func (x *ListWorkloadIdentityPoolsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorkloadIdentityPoolsRequest.ProtoReflect.Descriptor instead.
+func (*ListWorkloadIdentityPoolsRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *ListWorkloadIdentityPoolsRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *ListWorkloadIdentityPoolsRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListWorkloadIdentityPoolsRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListWorkloadIdentityPoolsRequest) GetShowDeleted() bool {
+	if x != nil {
+		return x.ShowDeleted
+	}
+	return false
+}
+
+// The response with a page of workload identity pools.
+type ListWorkloadIdentityPoolsResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The pools, by name.
+	WorkloadIdentityPools []*WorkloadIdentityPool `protobuf:"bytes,1,rep,name=workload_identity_pools,json=workloadIdentityPools,proto3" json:"workload_identity_pools,omitempty"`
+	// The token for the next page. Empty on the last page.
+	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorkloadIdentityPoolsResponse) Reset() {
+	*x = ListWorkloadIdentityPoolsResponse{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorkloadIdentityPoolsResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorkloadIdentityPoolsResponse) ProtoMessage() {}
+
+func (x *ListWorkloadIdentityPoolsResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorkloadIdentityPoolsResponse.ProtoReflect.Descriptor instead.
+func (*ListWorkloadIdentityPoolsResponse) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListWorkloadIdentityPoolsResponse) GetWorkloadIdentityPools() []*WorkloadIdentityPool {
+	if x != nil {
+		return x.WorkloadIdentityPools
+	}
+	return nil
+}
+
+func (x *ListWorkloadIdentityPoolsResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+// The request to get a workload identity pool.
+type GetWorkloadIdentityPoolRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The pool, such as
+	// `projects/my-project/workloadIdentityPools/ci`.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetWorkloadIdentityPoolRequest) Reset() {
+	*x = GetWorkloadIdentityPoolRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetWorkloadIdentityPoolRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetWorkloadIdentityPoolRequest) ProtoMessage() {}
+
+func (x *GetWorkloadIdentityPoolRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetWorkloadIdentityPoolRequest.ProtoReflect.Descriptor instead.
+func (*GetWorkloadIdentityPoolRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *GetWorkloadIdentityPoolRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// The request to create a workload identity pool.
+type CreateWorkloadIdentityPoolRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The project, such as `projects/my-project`.
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// Required. The pool to create. Its `name` is ignored.
+	WorkloadIdentityPool *WorkloadIdentityPool `protobuf:"bytes,2,opt,name=workload_identity_pool,json=workloadIdentityPool,proto3" json:"workload_identity_pool,omitempty"`
+	// Required. The last part of the pool's name: lower case letters, digits
+	// and hyphens, starting with a letter, at most 63 characters.
+	WorkloadIdentityPoolId string `protobuf:"bytes,3,opt,name=workload_identity_pool_id,json=workloadIdentityPoolId,proto3" json:"workload_identity_pool_id,omitempty"`
+	unknownFields          protoimpl.UnknownFields
+	sizeCache              protoimpl.SizeCache
+}
+
+func (x *CreateWorkloadIdentityPoolRequest) Reset() {
+	*x = CreateWorkloadIdentityPoolRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateWorkloadIdentityPoolRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateWorkloadIdentityPoolRequest) ProtoMessage() {}
+
+func (x *CreateWorkloadIdentityPoolRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateWorkloadIdentityPoolRequest.ProtoReflect.Descriptor instead.
+func (*CreateWorkloadIdentityPoolRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *CreateWorkloadIdentityPoolRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *CreateWorkloadIdentityPoolRequest) GetWorkloadIdentityPool() *WorkloadIdentityPool {
+	if x != nil {
+		return x.WorkloadIdentityPool
+	}
+	return nil
+}
+
+func (x *CreateWorkloadIdentityPoolRequest) GetWorkloadIdentityPoolId() string {
+	if x != nil {
+		return x.WorkloadIdentityPoolId
+	}
+	return ""
+}
+
+// The request to update a workload identity pool.
+type UpdateWorkloadIdentityPoolRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The pool, named by its `name`, with the new values.
+	WorkloadIdentityPool *WorkloadIdentityPool `protobuf:"bytes,1,opt,name=workload_identity_pool,json=workloadIdentityPool,proto3" json:"workload_identity_pool,omitempty"`
+	// Required. The fields to update. The only accepted path is
+	// `display_name`.
+	UpdateMask    *fieldmaskpb.FieldMask `protobuf:"bytes,2,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateWorkloadIdentityPoolRequest) Reset() {
+	*x = UpdateWorkloadIdentityPoolRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateWorkloadIdentityPoolRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateWorkloadIdentityPoolRequest) ProtoMessage() {}
+
+func (x *UpdateWorkloadIdentityPoolRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateWorkloadIdentityPoolRequest.ProtoReflect.Descriptor instead.
+func (*UpdateWorkloadIdentityPoolRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *UpdateWorkloadIdentityPoolRequest) GetWorkloadIdentityPool() *WorkloadIdentityPool {
+	if x != nil {
+		return x.WorkloadIdentityPool
+	}
+	return nil
+}
+
+func (x *UpdateWorkloadIdentityPoolRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+// The request to delete a workload identity pool.
+type DeleteWorkloadIdentityPoolRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The pool, such as
+	// `projects/my-project/workloadIdentityPools/ci`.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteWorkloadIdentityPoolRequest) Reset() {
+	*x = DeleteWorkloadIdentityPoolRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteWorkloadIdentityPoolRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteWorkloadIdentityPoolRequest) ProtoMessage() {}
+
+func (x *DeleteWorkloadIdentityPoolRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteWorkloadIdentityPoolRequest.ProtoReflect.Descriptor instead.
+func (*DeleteWorkloadIdentityPoolRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *DeleteWorkloadIdentityPoolRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// The request to restore a deleted workload identity pool.
+type UndeleteWorkloadIdentityPoolRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The pool, such as
+	// `projects/my-project/workloadIdentityPools/ci`.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UndeleteWorkloadIdentityPoolRequest) Reset() {
+	*x = UndeleteWorkloadIdentityPoolRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UndeleteWorkloadIdentityPoolRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UndeleteWorkloadIdentityPoolRequest) ProtoMessage() {}
+
+func (x *UndeleteWorkloadIdentityPoolRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UndeleteWorkloadIdentityPoolRequest.ProtoReflect.Descriptor instead.
+func (*UndeleteWorkloadIdentityPoolRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *UndeleteWorkloadIdentityPoolRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// The request to list the providers of a workload identity pool.
+type ListWorkloadIdentityProvidersRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The pool, such as
+	// `projects/my-project/workloadIdentityPools/ci`.
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// Optional. The most providers to return, at most 100. Zero means 50.
+	PageSize int32 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Optional. The `next_page_token` of the previous page.
+	PageToken string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	// Optional. Whether to list deleted providers too.
+	ShowDeleted   bool `protobuf:"varint,4,opt,name=show_deleted,json=showDeleted,proto3" json:"show_deleted,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorkloadIdentityProvidersRequest) Reset() {
+	*x = ListWorkloadIdentityProvidersRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorkloadIdentityProvidersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorkloadIdentityProvidersRequest) ProtoMessage() {}
+
+func (x *ListWorkloadIdentityProvidersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorkloadIdentityProvidersRequest.ProtoReflect.Descriptor instead.
+func (*ListWorkloadIdentityProvidersRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *ListWorkloadIdentityProvidersRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *ListWorkloadIdentityProvidersRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListWorkloadIdentityProvidersRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+func (x *ListWorkloadIdentityProvidersRequest) GetShowDeleted() bool {
+	if x != nil {
+		return x.ShowDeleted
+	}
+	return false
+}
+
+// The response with a page of workload identity providers.
+type ListWorkloadIdentityProvidersResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The providers, by name.
+	WorkloadIdentityProviders []*WorkloadIdentityProvider `protobuf:"bytes,1,rep,name=workload_identity_providers,json=workloadIdentityProviders,proto3" json:"workload_identity_providers,omitempty"`
+	// The token for the next page. Empty on the last page.
+	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListWorkloadIdentityProvidersResponse) Reset() {
+	*x = ListWorkloadIdentityProvidersResponse{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListWorkloadIdentityProvidersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListWorkloadIdentityProvidersResponse) ProtoMessage() {}
+
+func (x *ListWorkloadIdentityProvidersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListWorkloadIdentityProvidersResponse.ProtoReflect.Descriptor instead.
+func (*ListWorkloadIdentityProvidersResponse) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *ListWorkloadIdentityProvidersResponse) GetWorkloadIdentityProviders() []*WorkloadIdentityProvider {
+	if x != nil {
+		return x.WorkloadIdentityProviders
+	}
+	return nil
+}
+
+func (x *ListWorkloadIdentityProvidersResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+// The request to get a workload identity provider.
+type GetWorkloadIdentityProviderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The provider, such as
+	// `projects/my-project/workloadIdentityPools/ci/providers/gitlab`.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetWorkloadIdentityProviderRequest) Reset() {
+	*x = GetWorkloadIdentityProviderRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetWorkloadIdentityProviderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetWorkloadIdentityProviderRequest) ProtoMessage() {}
+
+func (x *GetWorkloadIdentityProviderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetWorkloadIdentityProviderRequest.ProtoReflect.Descriptor instead.
+func (*GetWorkloadIdentityProviderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetWorkloadIdentityProviderRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// The request to create a workload identity provider.
+type CreateWorkloadIdentityProviderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The pool, such as
+	// `projects/my-project/workloadIdentityPools/ci`. It must be active.
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// Required. The provider to create. Its `name` is ignored.
+	WorkloadIdentityProvider *WorkloadIdentityProvider `protobuf:"bytes,2,opt,name=workload_identity_provider,json=workloadIdentityProvider,proto3" json:"workload_identity_provider,omitempty"`
+	// Required. The last part of the provider's name: lower case letters,
+	// digits and hyphens, starting with a letter, at most 63 characters.
+	WorkloadIdentityProviderId string `protobuf:"bytes,3,opt,name=workload_identity_provider_id,json=workloadIdentityProviderId,proto3" json:"workload_identity_provider_id,omitempty"`
+	unknownFields              protoimpl.UnknownFields
+	sizeCache                  protoimpl.SizeCache
+}
+
+func (x *CreateWorkloadIdentityProviderRequest) Reset() {
+	*x = CreateWorkloadIdentityProviderRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateWorkloadIdentityProviderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateWorkloadIdentityProviderRequest) ProtoMessage() {}
+
+func (x *CreateWorkloadIdentityProviderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateWorkloadIdentityProviderRequest.ProtoReflect.Descriptor instead.
+func (*CreateWorkloadIdentityProviderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *CreateWorkloadIdentityProviderRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *CreateWorkloadIdentityProviderRequest) GetWorkloadIdentityProvider() *WorkloadIdentityProvider {
+	if x != nil {
+		return x.WorkloadIdentityProvider
+	}
+	return nil
+}
+
+func (x *CreateWorkloadIdentityProviderRequest) GetWorkloadIdentityProviderId() string {
+	if x != nil {
+		return x.WorkloadIdentityProviderId
+	}
+	return ""
+}
+
+// The request to update a workload identity provider.
+type UpdateWorkloadIdentityProviderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The provider, named by its `name`, with the new values.
+	WorkloadIdentityProvider *WorkloadIdentityProvider `protobuf:"bytes,1,opt,name=workload_identity_provider,json=workloadIdentityProvider,proto3" json:"workload_identity_provider,omitempty"`
+	// Required. The fields to update: any of `issuer_uri`,
+	// `allowed_audiences`, `attribute_mapping`, `attribute_condition` and
+	// `jwks_json`. `attribute_mapping` is replaced as a whole.
+	UpdateMask    *fieldmaskpb.FieldMask `protobuf:"bytes,2,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateWorkloadIdentityProviderRequest) Reset() {
+	*x = UpdateWorkloadIdentityProviderRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateWorkloadIdentityProviderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateWorkloadIdentityProviderRequest) ProtoMessage() {}
+
+func (x *UpdateWorkloadIdentityProviderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateWorkloadIdentityProviderRequest.ProtoReflect.Descriptor instead.
+func (*UpdateWorkloadIdentityProviderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *UpdateWorkloadIdentityProviderRequest) GetWorkloadIdentityProvider() *WorkloadIdentityProvider {
+	if x != nil {
+		return x.WorkloadIdentityProvider
+	}
+	return nil
+}
+
+func (x *UpdateWorkloadIdentityProviderRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+// The request to delete a workload identity provider.
+type DeleteWorkloadIdentityProviderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The provider, such as
+	// `projects/my-project/workloadIdentityPools/ci/providers/gitlab`.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteWorkloadIdentityProviderRequest) Reset() {
+	*x = DeleteWorkloadIdentityProviderRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteWorkloadIdentityProviderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteWorkloadIdentityProviderRequest) ProtoMessage() {}
+
+func (x *DeleteWorkloadIdentityProviderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteWorkloadIdentityProviderRequest.ProtoReflect.Descriptor instead.
+func (*DeleteWorkloadIdentityProviderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *DeleteWorkloadIdentityProviderRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// The request to restore a deleted workload identity provider.
+type UndeleteWorkloadIdentityProviderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The provider, such as
+	// `projects/my-project/workloadIdentityPools/ci/providers/gitlab`.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UndeleteWorkloadIdentityProviderRequest) Reset() {
+	*x = UndeleteWorkloadIdentityProviderRequest{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UndeleteWorkloadIdentityProviderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UndeleteWorkloadIdentityProviderRequest) ProtoMessage() {}
+
+func (x *UndeleteWorkloadIdentityProviderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UndeleteWorkloadIdentityProviderRequest.ProtoReflect.Descriptor instead.
+func (*UndeleteWorkloadIdentityProviderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *UndeleteWorkloadIdentityProviderRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
 var File_cbws_sts_v1alpha1_workload_identity_pools_proto protoreflect.FileDescriptor
 
 const file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDesc = "" +
 	"\n" +
-	"/cbws/sts/v1alpha1/workload_identity_pools.proto\x12\x11cbws.sts.v1alpha1B\xb9\x01\n" +
+	"/cbws/sts/v1alpha1/workload_identity_pools.proto\x12\x11cbws.sts.v1alpha1\x1a.cbws/sts/v1alpha1/workload_identity_pool.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a google/protobuf/field_mask.proto\"\xcf\x01\n" +
+	" ListWorkloadIdentityPoolsRequest\x12:\n" +
+	"\x06parent\x18\x01 \x01(\tB\"\xe2A\x01\x02\xfaA\x1b\n" +
+	"\x19projects.cbws.xyz/ProjectR\x06parent\x12!\n" +
+	"\tpage_size\x18\x02 \x01(\x05B\x04\xe2A\x01\x01R\bpageSize\x12#\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tB\x04\xe2A\x01\x01R\tpageToken\x12'\n" +
+	"\fshow_deleted\x18\x04 \x01(\bB\x04\xe2A\x01\x01R\vshowDeleted\"\xac\x01\n" +
+	"!ListWorkloadIdentityPoolsResponse\x12_\n" +
+	"\x17workload_identity_pools\x18\x01 \x03(\v2'.cbws.sts.v1alpha1.WorkloadIdentityPoolR\x15workloadIdentityPools\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"b\n" +
+	"\x1eGetWorkloadIdentityPoolRequest\x12@\n" +
+	"\x04name\x18\x01 \x01(\tB,\xe2A\x01\x02\xfaA%\n" +
+	"#sts.cbws.cloud/WorkloadIdentityPoolR\x04name\"\x85\x02\n" +
+	"!CreateWorkloadIdentityPoolRequest\x12:\n" +
+	"\x06parent\x18\x01 \x01(\tB\"\xe2A\x01\x02\xfaA\x1b\n" +
+	"\x19projects.cbws.xyz/ProjectR\x06parent\x12c\n" +
+	"\x16workload_identity_pool\x18\x02 \x01(\v2'.cbws.sts.v1alpha1.WorkloadIdentityPoolB\x04\xe2A\x01\x02R\x14workloadIdentityPool\x12?\n" +
+	"\x19workload_identity_pool_id\x18\x03 \x01(\tB\x04\xe2A\x01\x02R\x16workloadIdentityPoolId\"\xcb\x01\n" +
+	"!UpdateWorkloadIdentityPoolRequest\x12c\n" +
+	"\x16workload_identity_pool\x18\x01 \x01(\v2'.cbws.sts.v1alpha1.WorkloadIdentityPoolB\x04\xe2A\x01\x02R\x14workloadIdentityPool\x12A\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x04\xe2A\x01\x02R\n" +
+	"updateMask\"e\n" +
+	"!DeleteWorkloadIdentityPoolRequest\x12@\n" +
+	"\x04name\x18\x01 \x01(\tB,\xe2A\x01\x02\xfaA%\n" +
+	"#sts.cbws.cloud/WorkloadIdentityPoolR\x04name\"g\n" +
+	"#UndeleteWorkloadIdentityPoolRequest\x12@\n" +
+	"\x04name\x18\x01 \x01(\tB,\xe2A\x01\x02\xfaA%\n" +
+	"#sts.cbws.cloud/WorkloadIdentityPoolR\x04name\"\xdd\x01\n" +
+	"$ListWorkloadIdentityProvidersRequest\x12D\n" +
+	"\x06parent\x18\x01 \x01(\tB,\xe2A\x01\x02\xfaA%\n" +
+	"#sts.cbws.cloud/WorkloadIdentityPoolR\x06parent\x12!\n" +
+	"\tpage_size\x18\x02 \x01(\x05B\x04\xe2A\x01\x01R\bpageSize\x12#\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tB\x04\xe2A\x01\x01R\tpageToken\x12'\n" +
+	"\fshow_deleted\x18\x04 \x01(\bB\x04\xe2A\x01\x01R\vshowDeleted\"\xbc\x01\n" +
+	"%ListWorkloadIdentityProvidersResponse\x12k\n" +
+	"\x1bworkload_identity_providers\x18\x01 \x03(\v2+.cbws.sts.v1alpha1.WorkloadIdentityProviderR\x19workloadIdentityProviders\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"j\n" +
+	"\"GetWorkloadIdentityProviderRequest\x12D\n" +
+	"\x04name\x18\x01 \x01(\tB0\xe2A\x01\x02\xfaA)\n" +
+	"'sts.cbws.cloud/WorkloadIdentityProviderR\x04name\"\xa7\x02\n" +
+	"%CreateWorkloadIdentityProviderRequest\x12D\n" +
+	"\x06parent\x18\x01 \x01(\tB,\xe2A\x01\x02\xfaA%\n" +
+	"#sts.cbws.cloud/WorkloadIdentityPoolR\x06parent\x12o\n" +
+	"\x1aworkload_identity_provider\x18\x02 \x01(\v2+.cbws.sts.v1alpha1.WorkloadIdentityProviderB\x04\xe2A\x01\x02R\x18workloadIdentityProvider\x12G\n" +
+	"\x1dworkload_identity_provider_id\x18\x03 \x01(\tB\x04\xe2A\x01\x02R\x1aworkloadIdentityProviderId\"\xdb\x01\n" +
+	"%UpdateWorkloadIdentityProviderRequest\x12o\n" +
+	"\x1aworkload_identity_provider\x18\x01 \x01(\v2+.cbws.sts.v1alpha1.WorkloadIdentityProviderB\x04\xe2A\x01\x02R\x18workloadIdentityProvider\x12A\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x04\xe2A\x01\x02R\n" +
+	"updateMask\"m\n" +
+	"%DeleteWorkloadIdentityProviderRequest\x12D\n" +
+	"\x04name\x18\x01 \x01(\tB0\xe2A\x01\x02\xfaA)\n" +
+	"'sts.cbws.cloud/WorkloadIdentityProviderR\x04name\"o\n" +
+	"'UndeleteWorkloadIdentityProviderRequest\x12D\n" +
+	"\x04name\x18\x01 \x01(\tB0\xe2A\x01\x02\xfaA)\n" +
+	"'sts.cbws.cloud/WorkloadIdentityProviderR\x04name2\xd2\x16\n" +
+	"\x1bWorkloadIdentityPoolService\x12\xcc\x01\n" +
+	"\x19ListWorkloadIdentityPools\x123.cbws.sts.v1alpha1.ListWorkloadIdentityPoolsRequest\x1a4.cbws.sts.v1alpha1.ListWorkloadIdentityPoolsResponse\"D\xdaA\x06parent\x82\xd3\xe4\x93\x025\x123/v1alpha1/{parent=projects/*}/workloadIdentityPools\x12\xb9\x01\n" +
+	"\x17GetWorkloadIdentityPool\x121.cbws.sts.v1alpha1.GetWorkloadIdentityPoolRequest\x1a'.cbws.sts.v1alpha1.WorkloadIdentityPool\"B\xdaA\x04name\x82\xd3\xe4\x93\x025\x123/v1alpha1/{name=projects/*/workloadIdentityPools/*}\x12\x8b\x02\n" +
+	"\x1aCreateWorkloadIdentityPool\x124.cbws.sts.v1alpha1.CreateWorkloadIdentityPoolRequest\x1a'.cbws.sts.v1alpha1.WorkloadIdentityPool\"\x8d\x01\xdaA7parent,workload_identity_pool,workload_identity_pool_id\x82\xd3\xe4\x93\x02M:\x16workload_identity_pool\"3/v1alpha1/{parent=projects/*}/workloadIdentityPools\x12\x8d\x02\n" +
+	"\x1aUpdateWorkloadIdentityPool\x124.cbws.sts.v1alpha1.UpdateWorkloadIdentityPoolRequest\x1a'.cbws.sts.v1alpha1.WorkloadIdentityPool\"\x8f\x01\xdaA\"workload_identity_pool,update_mask\x82\xd3\xe4\x93\x02d:\x16workload_identity_pool2J/v1alpha1/{workload_identity_pool.name=projects/*/workloadIdentityPools/*}\x12\xbf\x01\n" +
+	"\x1aDeleteWorkloadIdentityPool\x124.cbws.sts.v1alpha1.DeleteWorkloadIdentityPoolRequest\x1a'.cbws.sts.v1alpha1.WorkloadIdentityPool\"B\xdaA\x04name\x82\xd3\xe4\x93\x025*3/v1alpha1/{name=projects/*/workloadIdentityPools/*}\x12\xcf\x01\n" +
+	"\x1cUndeleteWorkloadIdentityPool\x126.cbws.sts.v1alpha1.UndeleteWorkloadIdentityPoolRequest\x1a'.cbws.sts.v1alpha1.WorkloadIdentityPool\"N\xdaA\x04name\x82\xd3\xe4\x93\x02A:\x01*\"</v1alpha1/{name=projects/*/workloadIdentityPools/*}:undelete\x12\xe4\x01\n" +
+	"\x1dListWorkloadIdentityProviders\x127.cbws.sts.v1alpha1.ListWorkloadIdentityProvidersRequest\x1a8.cbws.sts.v1alpha1.ListWorkloadIdentityProvidersResponse\"P\xdaA\x06parent\x82\xd3\xe4\x93\x02A\x12?/v1alpha1/{parent=projects/*/workloadIdentityPools/*}/providers\x12\xd1\x01\n" +
+	"\x1bGetWorkloadIdentityProvider\x125.cbws.sts.v1alpha1.GetWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"N\xdaA\x04name\x82\xd3\xe4\x93\x02A\x12?/v1alpha1/{name=projects/*/workloadIdentityPools/*/providers/*}\x12\xaf\x02\n" +
+	"\x1eCreateWorkloadIdentityProvider\x128.cbws.sts.v1alpha1.CreateWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"\xa5\x01\xdaA?parent,workload_identity_provider,workload_identity_provider_id\x82\xd3\xe4\x93\x02]:\x1aworkload_identity_provider\"?/v1alpha1/{parent=projects/*/workloadIdentityPools/*}/providers\x12\xb1\x02\n" +
+	"\x1eUpdateWorkloadIdentityProvider\x128.cbws.sts.v1alpha1.UpdateWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"\xa7\x01\xdaA&workload_identity_provider,update_mask\x82\xd3\xe4\x93\x02x:\x1aworkload_identity_provider2Z/v1alpha1/{workload_identity_provider.name=projects/*/workloadIdentityPools/*/providers/*}\x12\xd7\x01\n" +
+	"\x1eDeleteWorkloadIdentityProvider\x128.cbws.sts.v1alpha1.DeleteWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"N\xdaA\x04name\x82\xd3\xe4\x93\x02A*?/v1alpha1/{name=projects/*/workloadIdentityPools/*/providers/*}\x12\xe7\x01\n" +
+	" UndeleteWorkloadIdentityProvider\x12:.cbws.sts.v1alpha1.UndeleteWorkloadIdentityProviderRequest\x1a+.cbws.sts.v1alpha1.WorkloadIdentityProvider\"Z\xdaA\x04name\x82\xd3\xe4\x93\x02M:\x01*\"H/v1alpha1/{name=projects/*/workloadIdentityPools/*/providers/*}:undelete\x1a\x11\xcaA\x0ests.cbws.cloudB\xb9\x01\n" +
 	"\x15com.cbws.sts.v1alpha1B\x1aWorkloadIdentityPoolsProtoP\x01Z\x1ego.cbws.cloud/api/sts/v1alpha1\xa2\x02\x03CSX\xaa\x02\x11Cbws.Sts.V1alpha1\xca\x02\x11Cbws\\Sts\\V1alpha1\xe2\x02\x1dCbws\\Sts\\V1alpha1\\GPBMetadata\xea\x02\x13Cbws::Sts::V1alpha1b\x06proto3"
 
-var file_cbws_sts_v1alpha1_workload_identity_pools_proto_goTypes = []any{}
+var (
+	file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescOnce sync.Once
+	file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescData []byte
+)
+
+func file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescGZIP() []byte {
+	file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescOnce.Do(func() {
+		file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDesc), len(file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDesc)))
+	})
+	return file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDescData
+}
+
+var file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_cbws_sts_v1alpha1_workload_identity_pools_proto_goTypes = []any{
+	(*ListWorkloadIdentityPoolsRequest)(nil),        // 0: cbws.sts.v1alpha1.ListWorkloadIdentityPoolsRequest
+	(*ListWorkloadIdentityPoolsResponse)(nil),       // 1: cbws.sts.v1alpha1.ListWorkloadIdentityPoolsResponse
+	(*GetWorkloadIdentityPoolRequest)(nil),          // 2: cbws.sts.v1alpha1.GetWorkloadIdentityPoolRequest
+	(*CreateWorkloadIdentityPoolRequest)(nil),       // 3: cbws.sts.v1alpha1.CreateWorkloadIdentityPoolRequest
+	(*UpdateWorkloadIdentityPoolRequest)(nil),       // 4: cbws.sts.v1alpha1.UpdateWorkloadIdentityPoolRequest
+	(*DeleteWorkloadIdentityPoolRequest)(nil),       // 5: cbws.sts.v1alpha1.DeleteWorkloadIdentityPoolRequest
+	(*UndeleteWorkloadIdentityPoolRequest)(nil),     // 6: cbws.sts.v1alpha1.UndeleteWorkloadIdentityPoolRequest
+	(*ListWorkloadIdentityProvidersRequest)(nil),    // 7: cbws.sts.v1alpha1.ListWorkloadIdentityProvidersRequest
+	(*ListWorkloadIdentityProvidersResponse)(nil),   // 8: cbws.sts.v1alpha1.ListWorkloadIdentityProvidersResponse
+	(*GetWorkloadIdentityProviderRequest)(nil),      // 9: cbws.sts.v1alpha1.GetWorkloadIdentityProviderRequest
+	(*CreateWorkloadIdentityProviderRequest)(nil),   // 10: cbws.sts.v1alpha1.CreateWorkloadIdentityProviderRequest
+	(*UpdateWorkloadIdentityProviderRequest)(nil),   // 11: cbws.sts.v1alpha1.UpdateWorkloadIdentityProviderRequest
+	(*DeleteWorkloadIdentityProviderRequest)(nil),   // 12: cbws.sts.v1alpha1.DeleteWorkloadIdentityProviderRequest
+	(*UndeleteWorkloadIdentityProviderRequest)(nil), // 13: cbws.sts.v1alpha1.UndeleteWorkloadIdentityProviderRequest
+	(*WorkloadIdentityPool)(nil),                    // 14: cbws.sts.v1alpha1.WorkloadIdentityPool
+	(*fieldmaskpb.FieldMask)(nil),                   // 15: google.protobuf.FieldMask
+	(*WorkloadIdentityProvider)(nil),                // 16: cbws.sts.v1alpha1.WorkloadIdentityProvider
+}
 var file_cbws_sts_v1alpha1_workload_identity_pools_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	14, // 0: cbws.sts.v1alpha1.ListWorkloadIdentityPoolsResponse.workload_identity_pools:type_name -> cbws.sts.v1alpha1.WorkloadIdentityPool
+	14, // 1: cbws.sts.v1alpha1.CreateWorkloadIdentityPoolRequest.workload_identity_pool:type_name -> cbws.sts.v1alpha1.WorkloadIdentityPool
+	14, // 2: cbws.sts.v1alpha1.UpdateWorkloadIdentityPoolRequest.workload_identity_pool:type_name -> cbws.sts.v1alpha1.WorkloadIdentityPool
+	15, // 3: cbws.sts.v1alpha1.UpdateWorkloadIdentityPoolRequest.update_mask:type_name -> google.protobuf.FieldMask
+	16, // 4: cbws.sts.v1alpha1.ListWorkloadIdentityProvidersResponse.workload_identity_providers:type_name -> cbws.sts.v1alpha1.WorkloadIdentityProvider
+	16, // 5: cbws.sts.v1alpha1.CreateWorkloadIdentityProviderRequest.workload_identity_provider:type_name -> cbws.sts.v1alpha1.WorkloadIdentityProvider
+	16, // 6: cbws.sts.v1alpha1.UpdateWorkloadIdentityProviderRequest.workload_identity_provider:type_name -> cbws.sts.v1alpha1.WorkloadIdentityProvider
+	15, // 7: cbws.sts.v1alpha1.UpdateWorkloadIdentityProviderRequest.update_mask:type_name -> google.protobuf.FieldMask
+	0,  // 8: cbws.sts.v1alpha1.WorkloadIdentityPoolService.ListWorkloadIdentityPools:input_type -> cbws.sts.v1alpha1.ListWorkloadIdentityPoolsRequest
+	2,  // 9: cbws.sts.v1alpha1.WorkloadIdentityPoolService.GetWorkloadIdentityPool:input_type -> cbws.sts.v1alpha1.GetWorkloadIdentityPoolRequest
+	3,  // 10: cbws.sts.v1alpha1.WorkloadIdentityPoolService.CreateWorkloadIdentityPool:input_type -> cbws.sts.v1alpha1.CreateWorkloadIdentityPoolRequest
+	4,  // 11: cbws.sts.v1alpha1.WorkloadIdentityPoolService.UpdateWorkloadIdentityPool:input_type -> cbws.sts.v1alpha1.UpdateWorkloadIdentityPoolRequest
+	5,  // 12: cbws.sts.v1alpha1.WorkloadIdentityPoolService.DeleteWorkloadIdentityPool:input_type -> cbws.sts.v1alpha1.DeleteWorkloadIdentityPoolRequest
+	6,  // 13: cbws.sts.v1alpha1.WorkloadIdentityPoolService.UndeleteWorkloadIdentityPool:input_type -> cbws.sts.v1alpha1.UndeleteWorkloadIdentityPoolRequest
+	7,  // 14: cbws.sts.v1alpha1.WorkloadIdentityPoolService.ListWorkloadIdentityProviders:input_type -> cbws.sts.v1alpha1.ListWorkloadIdentityProvidersRequest
+	9,  // 15: cbws.sts.v1alpha1.WorkloadIdentityPoolService.GetWorkloadIdentityProvider:input_type -> cbws.sts.v1alpha1.GetWorkloadIdentityProviderRequest
+	10, // 16: cbws.sts.v1alpha1.WorkloadIdentityPoolService.CreateWorkloadIdentityProvider:input_type -> cbws.sts.v1alpha1.CreateWorkloadIdentityProviderRequest
+	11, // 17: cbws.sts.v1alpha1.WorkloadIdentityPoolService.UpdateWorkloadIdentityProvider:input_type -> cbws.sts.v1alpha1.UpdateWorkloadIdentityProviderRequest
+	12, // 18: cbws.sts.v1alpha1.WorkloadIdentityPoolService.DeleteWorkloadIdentityProvider:input_type -> cbws.sts.v1alpha1.DeleteWorkloadIdentityProviderRequest
+	13, // 19: cbws.sts.v1alpha1.WorkloadIdentityPoolService.UndeleteWorkloadIdentityProvider:input_type -> cbws.sts.v1alpha1.UndeleteWorkloadIdentityProviderRequest
+	1,  // 20: cbws.sts.v1alpha1.WorkloadIdentityPoolService.ListWorkloadIdentityPools:output_type -> cbws.sts.v1alpha1.ListWorkloadIdentityPoolsResponse
+	14, // 21: cbws.sts.v1alpha1.WorkloadIdentityPoolService.GetWorkloadIdentityPool:output_type -> cbws.sts.v1alpha1.WorkloadIdentityPool
+	14, // 22: cbws.sts.v1alpha1.WorkloadIdentityPoolService.CreateWorkloadIdentityPool:output_type -> cbws.sts.v1alpha1.WorkloadIdentityPool
+	14, // 23: cbws.sts.v1alpha1.WorkloadIdentityPoolService.UpdateWorkloadIdentityPool:output_type -> cbws.sts.v1alpha1.WorkloadIdentityPool
+	14, // 24: cbws.sts.v1alpha1.WorkloadIdentityPoolService.DeleteWorkloadIdentityPool:output_type -> cbws.sts.v1alpha1.WorkloadIdentityPool
+	14, // 25: cbws.sts.v1alpha1.WorkloadIdentityPoolService.UndeleteWorkloadIdentityPool:output_type -> cbws.sts.v1alpha1.WorkloadIdentityPool
+	8,  // 26: cbws.sts.v1alpha1.WorkloadIdentityPoolService.ListWorkloadIdentityProviders:output_type -> cbws.sts.v1alpha1.ListWorkloadIdentityProvidersResponse
+	16, // 27: cbws.sts.v1alpha1.WorkloadIdentityPoolService.GetWorkloadIdentityProvider:output_type -> cbws.sts.v1alpha1.WorkloadIdentityProvider
+	16, // 28: cbws.sts.v1alpha1.WorkloadIdentityPoolService.CreateWorkloadIdentityProvider:output_type -> cbws.sts.v1alpha1.WorkloadIdentityProvider
+	16, // 29: cbws.sts.v1alpha1.WorkloadIdentityPoolService.UpdateWorkloadIdentityProvider:output_type -> cbws.sts.v1alpha1.WorkloadIdentityProvider
+	16, // 30: cbws.sts.v1alpha1.WorkloadIdentityPoolService.DeleteWorkloadIdentityProvider:output_type -> cbws.sts.v1alpha1.WorkloadIdentityProvider
+	16, // 31: cbws.sts.v1alpha1.WorkloadIdentityPoolService.UndeleteWorkloadIdentityProvider:output_type -> cbws.sts.v1alpha1.WorkloadIdentityProvider
+	20, // [20:32] is the sub-list for method output_type
+	8,  // [8:20] is the sub-list for method input_type
+	8,  // [8:8] is the sub-list for extension type_name
+	8,  // [8:8] is the sub-list for extension extendee
+	0,  // [0:8] is the sub-list for field type_name
 }
 
 func init() { file_cbws_sts_v1alpha1_workload_identity_pools_proto_init() }
@@ -41,18 +959,20 @@ func file_cbws_sts_v1alpha1_workload_identity_pools_proto_init() {
 	if File_cbws_sts_v1alpha1_workload_identity_pools_proto != nil {
 		return
 	}
+	file_cbws_sts_v1alpha1_workload_identity_pool_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDesc), len(file_cbws_sts_v1alpha1_workload_identity_pools_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   0,
+			NumMessages:   14,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_cbws_sts_v1alpha1_workload_identity_pools_proto_goTypes,
 		DependencyIndexes: file_cbws_sts_v1alpha1_workload_identity_pools_proto_depIdxs,
+		MessageInfos:      file_cbws_sts_v1alpha1_workload_identity_pools_proto_msgTypes,
 	}.Build()
 	File_cbws_sts_v1alpha1_workload_identity_pools_proto = out.File
 	file_cbws_sts_v1alpha1_workload_identity_pools_proto_goTypes = nil

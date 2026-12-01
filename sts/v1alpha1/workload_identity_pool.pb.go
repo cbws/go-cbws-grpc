@@ -7,9 +7,12 @@
 package v1alpha1
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
+	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -20,20 +23,519 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// The state of a pool.
+type WorkloadIdentityPool_State int32
+
+const (
+	// Not used.
+	WorkloadIdentityPool_STATE_UNSPECIFIED WorkloadIdentityPool_State = 0
+	// Tokens are exchanged through the pool's active providers.
+	WorkloadIdentityPool_STATE_ACTIVE WorkloadIdentityPool_State = 1
+	// No token is exchanged through the pool. It can be restored.
+	WorkloadIdentityPool_STATE_DELETED WorkloadIdentityPool_State = 2
+)
+
+// Enum value maps for WorkloadIdentityPool_State.
+var (
+	WorkloadIdentityPool_State_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "STATE_ACTIVE",
+		2: "STATE_DELETED",
+	}
+	WorkloadIdentityPool_State_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"STATE_ACTIVE":      1,
+		"STATE_DELETED":     2,
+	}
+)
+
+func (x WorkloadIdentityPool_State) Enum() *WorkloadIdentityPool_State {
+	p := new(WorkloadIdentityPool_State)
+	*p = x
+	return p
+}
+
+func (x WorkloadIdentityPool_State) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (WorkloadIdentityPool_State) Descriptor() protoreflect.EnumDescriptor {
+	return file_cbws_sts_v1alpha1_workload_identity_pool_proto_enumTypes[0].Descriptor()
+}
+
+func (WorkloadIdentityPool_State) Type() protoreflect.EnumType {
+	return &file_cbws_sts_v1alpha1_workload_identity_pool_proto_enumTypes[0]
+}
+
+func (x WorkloadIdentityPool_State) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WorkloadIdentityPool_State.Descriptor instead.
+func (WorkloadIdentityPool_State) EnumDescriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescGZIP(), []int{0, 0}
+}
+
+// The state of a provider.
+type WorkloadIdentityProvider_State int32
+
+const (
+	// Not used.
+	WorkloadIdentityProvider_STATE_UNSPECIFIED WorkloadIdentityProvider_State = 0
+	// Tokens are exchanged through the provider while its pool is active.
+	WorkloadIdentityProvider_STATE_ACTIVE WorkloadIdentityProvider_State = 1
+	// No token is exchanged through the provider. It can be restored.
+	WorkloadIdentityProvider_STATE_DELETED WorkloadIdentityProvider_State = 2
+)
+
+// Enum value maps for WorkloadIdentityProvider_State.
+var (
+	WorkloadIdentityProvider_State_name = map[int32]string{
+		0: "STATE_UNSPECIFIED",
+		1: "STATE_ACTIVE",
+		2: "STATE_DELETED",
+	}
+	WorkloadIdentityProvider_State_value = map[string]int32{
+		"STATE_UNSPECIFIED": 0,
+		"STATE_ACTIVE":      1,
+		"STATE_DELETED":     2,
+	}
+)
+
+func (x WorkloadIdentityProvider_State) Enum() *WorkloadIdentityProvider_State {
+	p := new(WorkloadIdentityProvider_State)
+	*p = x
+	return p
+}
+
+func (x WorkloadIdentityProvider_State) String() string {
+	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
+}
+
+func (WorkloadIdentityProvider_State) Descriptor() protoreflect.EnumDescriptor {
+	return file_cbws_sts_v1alpha1_workload_identity_pool_proto_enumTypes[1].Descriptor()
+}
+
+func (WorkloadIdentityProvider_State) Type() protoreflect.EnumType {
+	return &file_cbws_sts_v1alpha1_workload_identity_pool_proto_enumTypes[1]
+}
+
+func (x WorkloadIdentityProvider_State) Number() protoreflect.EnumNumber {
+	return protoreflect.EnumNumber(x)
+}
+
+// Deprecated: Use WorkloadIdentityProvider_State.Descriptor instead.
+func (WorkloadIdentityProvider_State) EnumDescriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescGZIP(), []int{1, 0}
+}
+
+// A set of external workload identities that may act in a project.
+type WorkloadIdentityPool struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Identifier. The pool's resource name, such as
+	// `projects/my-project/workloadIdentityPools/ci`.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Optional. A name for people, at most 64 characters.
+	DisplayName string `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	// Output only. The state of the pool.
+	State WorkloadIdentityPool_State `protobuf:"varint,3,opt,name=state,proto3,enum=cbws.sts.v1alpha1.WorkloadIdentityPool_State" json:"state,omitempty"`
+	// Output only. When the pool was created.
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,4,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// Output only. When the pool last changed.
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// Output only. When the pool was deleted. Unset unless the state is
+	// `STATE_DELETED`.
+	DeleteTime    *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=delete_time,json=deleteTime,proto3" json:"delete_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkloadIdentityPool) Reset() {
+	*x = WorkloadIdentityPool{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pool_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkloadIdentityPool) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkloadIdentityPool) ProtoMessage() {}
+
+func (x *WorkloadIdentityPool) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pool_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkloadIdentityPool.ProtoReflect.Descriptor instead.
+func (*WorkloadIdentityPool) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *WorkloadIdentityPool) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *WorkloadIdentityPool) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *WorkloadIdentityPool) GetState() WorkloadIdentityPool_State {
+	if x != nil {
+		return x.State
+	}
+	return WorkloadIdentityPool_STATE_UNSPECIFIED
+}
+
+func (x *WorkloadIdentityPool) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *WorkloadIdentityPool) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *WorkloadIdentityPool) GetDeleteTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DeleteTime
+	}
+	return nil
+}
+
+// An external token issuer that a workload identity pool trusts, and the
+// rules for the tokens it accepts from it.
+type WorkloadIdentityProvider struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Identifier. The provider's resource name, such as
+	// `projects/my-project/workloadIdentityPools/ci/providers/gitlab`.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Required. The issuer, which the `iss` claim of a token must equal
+	// exactly. An `https` URL without a query or fragment, at most 255
+	// characters.
+	IssuerUri string `protobuf:"bytes,2,opt,name=issuer_uri,json=issuerUri,proto3" json:"issuer_uri,omitempty"`
+	// Optional. The values one of which the `aud` claim of a token must hold.
+	// Empty means the provider's resource name, with the project named by its
+	// id or by its name.
+	AllowedAudiences []string `protobuf:"bytes,3,rep,name=allowed_audiences,json=allowedAudiences,proto3" json:"allowed_audiences,omitempty"`
+	// Required. How the claims of a token become the attributes of the
+	// workload identity.
+	AttributeMapping *AttributeMapping `protobuf:"bytes,4,opt,name=attribute_mapping,json=attributeMapping,proto3" json:"attribute_mapping,omitempty"`
+	// Optional. A CEL expression over the token's claims, read as the map
+	// `assertion`. A token for which it is false is refused. Empty accepts
+	// every token the issuer signed.
+	AttributeCondition string `protobuf:"bytes,5,opt,name=attribute_condition,json=attributeCondition,proto3" json:"attribute_condition,omitempty"`
+	// Optional. The issuer's JSON Web Key Set, holding only public signing
+	// keys, at most 64 KiB. Tokens are verified against these keys, which are
+	// then not discovered, so keep them current when the issuer rotates. Set it
+	// for an issuer whose keys cannot be fetched, such as a cluster whose API
+	// server endpoint is closed. Empty means the keys are discovered from
+	// `issuer_uri` through OpenID Connect discovery, where the service discovers
+	// keys; where it does not, a provider without a key set is refused.
+	JwksJson string `protobuf:"bytes,6,opt,name=jwks_json,json=jwksJson,proto3" json:"jwks_json,omitempty"`
+	// Output only. The state of the provider.
+	State WorkloadIdentityProvider_State `protobuf:"varint,7,opt,name=state,proto3,enum=cbws.sts.v1alpha1.WorkloadIdentityProvider_State" json:"state,omitempty"`
+	// Output only. When the provider was created.
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// Output only. When the provider last changed.
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// Output only. When the provider was deleted. Unset unless the state is
+	// `STATE_DELETED`.
+	DeleteTime    *timestamppb.Timestamp `protobuf:"bytes,10,opt,name=delete_time,json=deleteTime,proto3" json:"delete_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *WorkloadIdentityProvider) Reset() {
+	*x = WorkloadIdentityProvider{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pool_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *WorkloadIdentityProvider) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*WorkloadIdentityProvider) ProtoMessage() {}
+
+func (x *WorkloadIdentityProvider) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pool_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use WorkloadIdentityProvider.ProtoReflect.Descriptor instead.
+func (*WorkloadIdentityProvider) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *WorkloadIdentityProvider) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *WorkloadIdentityProvider) GetIssuerUri() string {
+	if x != nil {
+		return x.IssuerUri
+	}
+	return ""
+}
+
+func (x *WorkloadIdentityProvider) GetAllowedAudiences() []string {
+	if x != nil {
+		return x.AllowedAudiences
+	}
+	return nil
+}
+
+func (x *WorkloadIdentityProvider) GetAttributeMapping() *AttributeMapping {
+	if x != nil {
+		return x.AttributeMapping
+	}
+	return nil
+}
+
+func (x *WorkloadIdentityProvider) GetAttributeCondition() string {
+	if x != nil {
+		return x.AttributeCondition
+	}
+	return ""
+}
+
+func (x *WorkloadIdentityProvider) GetJwksJson() string {
+	if x != nil {
+		return x.JwksJson
+	}
+	return ""
+}
+
+func (x *WorkloadIdentityProvider) GetState() WorkloadIdentityProvider_State {
+	if x != nil {
+		return x.State
+	}
+	return WorkloadIdentityProvider_STATE_UNSPECIFIED
+}
+
+func (x *WorkloadIdentityProvider) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *WorkloadIdentityProvider) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *WorkloadIdentityProvider) GetDeleteTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.DeleteTime
+	}
+	return nil
+}
+
+// CEL expressions that turn the claims of a token into the attributes of a
+// workload identity. Each reads the claims as the map `assertion`, such as
+// `assertion.sub`. Each expression is at most 2048 characters.
+type AttributeMapping struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The identity's subject within the pool, which must be stable
+	// for the workload, such as `assertion.sub`. At most 255 characters.
+	Subject string `protobuf:"bytes,1,opt,name=subject,proto3" json:"subject,omitempty"`
+	// Optional. A name for people.
+	DisplayName string `protobuf:"bytes,2,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	// Optional. A list of groups the identity is in.
+	Groups string `protobuf:"bytes,3,opt,name=groups,proto3" json:"groups,omitempty"`
+	// Optional. Further attributes, by name, at most 50. A name is lower case
+	// letters, digits and underscores, and starts with a letter or an
+	// underscore. The exchanged token carries them, so that a condition can
+	// use them later.
+	Attributes    map[string]string `protobuf:"bytes,4,rep,name=attributes,proto3" json:"attributes,omitempty" protobuf_key:"bytes,1,opt,name=key" protobuf_val:"bytes,2,opt,name=value"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AttributeMapping) Reset() {
+	*x = AttributeMapping{}
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pool_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AttributeMapping) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AttributeMapping) ProtoMessage() {}
+
+func (x *AttributeMapping) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_sts_v1alpha1_workload_identity_pool_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AttributeMapping.ProtoReflect.Descriptor instead.
+func (*AttributeMapping) Descriptor() ([]byte, []int) {
+	return file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *AttributeMapping) GetSubject() string {
+	if x != nil {
+		return x.Subject
+	}
+	return ""
+}
+
+func (x *AttributeMapping) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *AttributeMapping) GetGroups() string {
+	if x != nil {
+		return x.Groups
+	}
+	return ""
+}
+
+func (x *AttributeMapping) GetAttributes() map[string]string {
+	if x != nil {
+		return x.Attributes
+	}
+	return nil
+}
+
 var File_cbws_sts_v1alpha1_workload_identity_pool_proto protoreflect.FileDescriptor
 
 const file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDesc = "" +
 	"\n" +
-	".cbws/sts/v1alpha1/workload_identity_pool.proto\x12\x11cbws.sts.v1alpha1B\xb8\x01\n" +
+	".cbws/sts/v1alpha1/workload_identity_pool.proto\x12\x11cbws.sts.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xce\x04\n" +
+	"\x14WorkloadIdentityPool\x12\x18\n" +
+	"\x04name\x18\x01 \x01(\tB\x04\xe2A\x01\bR\x04name\x12'\n" +
+	"\fdisplay_name\x18\x02 \x01(\tB\x04\xe2A\x01\x01R\vdisplayName\x12I\n" +
+	"\x05state\x18\x03 \x01(\x0e2-.cbws.sts.v1alpha1.WorkloadIdentityPool.StateB\x04\xe2A\x01\x03R\x05state\x12A\n" +
+	"\vcreate_time\x18\x04 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"createTime\x12A\n" +
+	"\vupdate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"updateTime\x12A\n" +
+	"\vdelete_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"deleteTime\"C\n" +
+	"\x05State\x12\x15\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x12\x10\n" +
+	"\fSTATE_ACTIVE\x10\x01\x12\x11\n" +
+	"\rSTATE_DELETED\x10\x02:\x99\x01\xeaA\x95\x01\n" +
+	"#sts.cbws.cloud/WorkloadIdentityPool\x12Aprojects/{project}/workloadIdentityPools/{workload_identity_pool}*\x15workloadIdentityPools2\x14workloadIdentityPool\"\xd8\x06\n" +
+	"\x18WorkloadIdentityProvider\x12\x18\n" +
+	"\x04name\x18\x01 \x01(\tB\x04\xe2A\x01\bR\x04name\x12#\n" +
+	"\n" +
+	"issuer_uri\x18\x02 \x01(\tB\x04\xe2A\x01\x02R\tissuerUri\x121\n" +
+	"\x11allowed_audiences\x18\x03 \x03(\tB\x04\xe2A\x01\x01R\x10allowedAudiences\x12V\n" +
+	"\x11attribute_mapping\x18\x04 \x01(\v2#.cbws.sts.v1alpha1.AttributeMappingB\x04\xe2A\x01\x02R\x10attributeMapping\x125\n" +
+	"\x13attribute_condition\x18\x05 \x01(\tB\x04\xe2A\x01\x01R\x12attributeCondition\x12!\n" +
+	"\tjwks_json\x18\x06 \x01(\tB\x04\xe2A\x01\x01R\bjwksJson\x12M\n" +
+	"\x05state\x18\a \x01(\x0e21.cbws.sts.v1alpha1.WorkloadIdentityProvider.StateB\x04\xe2A\x01\x03R\x05state\x12A\n" +
+	"\vcreate_time\x18\b \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"createTime\x12A\n" +
+	"\vupdate_time\x18\t \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"updateTime\x12A\n" +
+	"\vdelete_time\x18\n" +
+	" \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"deleteTime\"C\n" +
+	"\x05State\x12\x15\n" +
+	"\x11STATE_UNSPECIFIED\x10\x00\x12\x10\n" +
+	"\fSTATE_ACTIVE\x10\x01\x12\x11\n" +
+	"\rSTATE_DELETED\x10\x02:\xba\x01\xeaA\xb6\x01\n" +
+	"'sts.cbws.cloud/WorkloadIdentityProvider\x12Vprojects/{project}/workloadIdentityPools/{workload_identity_pool}/providers/{provider}*\x19workloadIdentityProviders2\x18workloadIdentityProvider\"\x93\x02\n" +
+	"\x10AttributeMapping\x12\x1e\n" +
+	"\asubject\x18\x01 \x01(\tB\x04\xe2A\x01\x02R\asubject\x12'\n" +
+	"\fdisplay_name\x18\x02 \x01(\tB\x04\xe2A\x01\x01R\vdisplayName\x12\x1c\n" +
+	"\x06groups\x18\x03 \x01(\tB\x04\xe2A\x01\x01R\x06groups\x12Y\n" +
+	"\n" +
+	"attributes\x18\x04 \x03(\v23.cbws.sts.v1alpha1.AttributeMapping.AttributesEntryB\x04\xe2A\x01\x01R\n" +
+	"attributes\x1a=\n" +
+	"\x0fAttributesEntry\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\tR\x05value:\x028\x01B\xb8\x01\n" +
 	"\x15com.cbws.sts.v1alpha1B\x19WorkloadIdentityPoolProtoP\x01Z\x1ego.cbws.cloud/api/sts/v1alpha1\xa2\x02\x03CSX\xaa\x02\x11Cbws.Sts.V1alpha1\xca\x02\x11Cbws\\Sts\\V1alpha1\xe2\x02\x1dCbws\\Sts\\V1alpha1\\GPBMetadata\xea\x02\x13Cbws::Sts::V1alpha1b\x06proto3"
 
-var file_cbws_sts_v1alpha1_workload_identity_pool_proto_goTypes = []any{}
+var (
+	file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescOnce sync.Once
+	file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescData []byte
+)
+
+func file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescGZIP() []byte {
+	file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescOnce.Do(func() {
+		file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDesc), len(file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDesc)))
+	})
+	return file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDescData
+}
+
+var file_cbws_sts_v1alpha1_workload_identity_pool_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_cbws_sts_v1alpha1_workload_identity_pool_proto_msgTypes = make([]protoimpl.MessageInfo, 4)
+var file_cbws_sts_v1alpha1_workload_identity_pool_proto_goTypes = []any{
+	(WorkloadIdentityPool_State)(0),     // 0: cbws.sts.v1alpha1.WorkloadIdentityPool.State
+	(WorkloadIdentityProvider_State)(0), // 1: cbws.sts.v1alpha1.WorkloadIdentityProvider.State
+	(*WorkloadIdentityPool)(nil),        // 2: cbws.sts.v1alpha1.WorkloadIdentityPool
+	(*WorkloadIdentityProvider)(nil),    // 3: cbws.sts.v1alpha1.WorkloadIdentityProvider
+	(*AttributeMapping)(nil),            // 4: cbws.sts.v1alpha1.AttributeMapping
+	nil,                                 // 5: cbws.sts.v1alpha1.AttributeMapping.AttributesEntry
+	(*timestamppb.Timestamp)(nil),       // 6: google.protobuf.Timestamp
+}
 var file_cbws_sts_v1alpha1_workload_identity_pool_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	0,  // 0: cbws.sts.v1alpha1.WorkloadIdentityPool.state:type_name -> cbws.sts.v1alpha1.WorkloadIdentityPool.State
+	6,  // 1: cbws.sts.v1alpha1.WorkloadIdentityPool.create_time:type_name -> google.protobuf.Timestamp
+	6,  // 2: cbws.sts.v1alpha1.WorkloadIdentityPool.update_time:type_name -> google.protobuf.Timestamp
+	6,  // 3: cbws.sts.v1alpha1.WorkloadIdentityPool.delete_time:type_name -> google.protobuf.Timestamp
+	4,  // 4: cbws.sts.v1alpha1.WorkloadIdentityProvider.attribute_mapping:type_name -> cbws.sts.v1alpha1.AttributeMapping
+	1,  // 5: cbws.sts.v1alpha1.WorkloadIdentityProvider.state:type_name -> cbws.sts.v1alpha1.WorkloadIdentityProvider.State
+	6,  // 6: cbws.sts.v1alpha1.WorkloadIdentityProvider.create_time:type_name -> google.protobuf.Timestamp
+	6,  // 7: cbws.sts.v1alpha1.WorkloadIdentityProvider.update_time:type_name -> google.protobuf.Timestamp
+	6,  // 8: cbws.sts.v1alpha1.WorkloadIdentityProvider.delete_time:type_name -> google.protobuf.Timestamp
+	5,  // 9: cbws.sts.v1alpha1.AttributeMapping.attributes:type_name -> cbws.sts.v1alpha1.AttributeMapping.AttributesEntry
+	10, // [10:10] is the sub-list for method output_type
+	10, // [10:10] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_cbws_sts_v1alpha1_workload_identity_pool_proto_init() }
@@ -46,13 +548,15 @@ func file_cbws_sts_v1alpha1_workload_identity_pool_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDesc), len(file_cbws_sts_v1alpha1_workload_identity_pool_proto_rawDesc)),
-			NumEnums:      0,
-			NumMessages:   0,
+			NumEnums:      2,
+			NumMessages:   4,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_cbws_sts_v1alpha1_workload_identity_pool_proto_goTypes,
 		DependencyIndexes: file_cbws_sts_v1alpha1_workload_identity_pool_proto_depIdxs,
+		EnumInfos:         file_cbws_sts_v1alpha1_workload_identity_pool_proto_enumTypes,
+		MessageInfos:      file_cbws_sts_v1alpha1_workload_identity_pool_proto_msgTypes,
 	}.Build()
 	File_cbws_sts_v1alpha1_workload_identity_pool_proto = out.File
 	file_cbws_sts_v1alpha1_workload_identity_pool_proto_goTypes = nil
