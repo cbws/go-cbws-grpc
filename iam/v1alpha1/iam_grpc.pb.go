@@ -24,6 +24,7 @@ const (
 	IAMService_ListServiceAccounts_FullMethodName     = "/cbws.iam.v1alpha1.IAMService/ListServiceAccounts"
 	IAMService_GetServiceAccount_FullMethodName       = "/cbws.iam.v1alpha1.IAMService/GetServiceAccount"
 	IAMService_CreateServiceAccount_FullMethodName    = "/cbws.iam.v1alpha1.IAMService/CreateServiceAccount"
+	IAMService_UpdateServiceAccount_FullMethodName    = "/cbws.iam.v1alpha1.IAMService/UpdateServiceAccount"
 	IAMService_DeleteServiceAccount_FullMethodName    = "/cbws.iam.v1alpha1.IAMService/DeleteServiceAccount"
 	IAMService_GenerateAccessToken_FullMethodName     = "/cbws.iam.v1alpha1.IAMService/GenerateAccessToken"
 	IAMService_SignJwt_FullMethodName                 = "/cbws.iam.v1alpha1.IAMService/SignJwt"
@@ -58,6 +59,10 @@ type IAMServiceClient interface {
 	// The new account gets a system-managed key straight away, so it can
 	// sign and get access tokens without a user-managed key.
 	CreateServiceAccount(ctx context.Context, in *CreateServiceAccountRequest, opts ...grpc.CallOption) (*ServiceAccount, error)
+	// Updates a service account's display name and description, and returns
+	// the account. Requires `iam.cbws.xyz/ServiceAccount/update` on the
+	// service account.
+	UpdateServiceAccount(ctx context.Context, in *UpdateServiceAccountRequest, opts ...grpc.CallOption) (*ServiceAccount, error)
 	// Deletes a service account and all of its keys. Requires
 	// `iam.cbws.xyz/ServiceAccount/delete` on the service account.
 	//
@@ -160,6 +165,16 @@ func (c *iAMServiceClient) CreateServiceAccount(ctx context.Context, in *CreateS
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(ServiceAccount)
 	err := c.cc.Invoke(ctx, IAMService_CreateServiceAccount_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *iAMServiceClient) UpdateServiceAccount(ctx context.Context, in *UpdateServiceAccountRequest, opts ...grpc.CallOption) (*ServiceAccount, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ServiceAccount)
+	err := c.cc.Invoke(ctx, IAMService_UpdateServiceAccount_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -288,6 +303,10 @@ type IAMServiceServer interface {
 	// The new account gets a system-managed key straight away, so it can
 	// sign and get access tokens without a user-managed key.
 	CreateServiceAccount(context.Context, *CreateServiceAccountRequest) (*ServiceAccount, error)
+	// Updates a service account's display name and description, and returns
+	// the account. Requires `iam.cbws.xyz/ServiceAccount/update` on the
+	// service account.
+	UpdateServiceAccount(context.Context, *UpdateServiceAccountRequest) (*ServiceAccount, error)
 	// Deletes a service account and all of its keys. Requires
 	// `iam.cbws.xyz/ServiceAccount/delete` on the service account.
 	//
@@ -374,6 +393,9 @@ func (UnimplementedIAMServiceServer) GetServiceAccount(context.Context, *GetServ
 }
 func (UnimplementedIAMServiceServer) CreateServiceAccount(context.Context, *CreateServiceAccountRequest) (*ServiceAccount, error) {
 	return nil, status.Error(codes.Unimplemented, "method CreateServiceAccount not implemented")
+}
+func (UnimplementedIAMServiceServer) UpdateServiceAccount(context.Context, *UpdateServiceAccountRequest) (*ServiceAccount, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateServiceAccount not implemented")
 }
 func (UnimplementedIAMServiceServer) DeleteServiceAccount(context.Context, *DeleteServiceAccountRequest) (*emptypb.Empty, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteServiceAccount not implemented")
@@ -476,6 +498,24 @@ func _IAMService_CreateServiceAccount_Handler(srv interface{}, ctx context.Conte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IAMServiceServer).CreateServiceAccount(ctx, req.(*CreateServiceAccountRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IAMService_UpdateServiceAccount_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateServiceAccountRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IAMServiceServer).UpdateServiceAccount(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IAMService_UpdateServiceAccount_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IAMServiceServer).UpdateServiceAccount(ctx, req.(*UpdateServiceAccountRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -678,6 +718,10 @@ var IAMService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CreateServiceAccount",
 			Handler:    _IAMService_CreateServiceAccount_Handler,
+		},
+		{
+			MethodName: "UpdateServiceAccount",
+			Handler:    _IAMService_UpdateServiceAccount_Handler,
 		},
 		{
 			MethodName: "DeleteServiceAccount",

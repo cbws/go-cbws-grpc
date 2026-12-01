@@ -14,6 +14,7 @@ import (
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
 	durationpb "google.golang.org/protobuf/types/known/durationpb"
 	emptypb "google.golang.org/protobuf/types/known/emptypb"
+	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
 	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
@@ -236,6 +237,64 @@ func (x *CreateServiceAccountRequest) GetServiceAccount() *ServiceAccount {
 	return nil
 }
 
+// The service account update request.
+type UpdateServiceAccountRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The service account to update, named by its `name`.
+	ServiceAccount *ServiceAccount `protobuf:"bytes,1,opt,name=service_account,json=serviceAccount,proto3" json:"service_account,omitempty"`
+	// The fields to update: `display_name` and `description`. Any other path
+	// is refused with INVALID_ARGUMENT. A named field left empty is cleared.
+	// Without a mask, the fields set in `service_account` are updated and the
+	// others are left unchanged.
+	UpdateMask    *fieldmaskpb.FieldMask `protobuf:"bytes,2,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateServiceAccountRequest) Reset() {
+	*x = UpdateServiceAccountRequest{}
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateServiceAccountRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateServiceAccountRequest) ProtoMessage() {}
+
+func (x *UpdateServiceAccountRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateServiceAccountRequest.ProtoReflect.Descriptor instead.
+func (*UpdateServiceAccountRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *UpdateServiceAccountRequest) GetServiceAccount() *ServiceAccount {
+	if x != nil {
+		return x.ServiceAccount
+	}
+	return nil
+}
+
+func (x *UpdateServiceAccountRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
 // The service account delete request.
 type DeleteServiceAccountRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
@@ -248,7 +307,7 @@ type DeleteServiceAccountRequest struct {
 
 func (x *DeleteServiceAccountRequest) Reset() {
 	*x = DeleteServiceAccountRequest{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[4]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -260,7 +319,7 @@ func (x *DeleteServiceAccountRequest) String() string {
 func (*DeleteServiceAccountRequest) ProtoMessage() {}
 
 func (x *DeleteServiceAccountRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[4]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -273,7 +332,7 @@ func (x *DeleteServiceAccountRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteServiceAccountRequest.ProtoReflect.Descriptor instead.
 func (*DeleteServiceAccountRequest) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{4}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *DeleteServiceAccountRequest) GetName() string {
@@ -297,7 +356,7 @@ type ListServiceAccountKeysRequest struct {
 
 func (x *ListServiceAccountKeysRequest) Reset() {
 	*x = ListServiceAccountKeysRequest{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[5]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -309,7 +368,7 @@ func (x *ListServiceAccountKeysRequest) String() string {
 func (*ListServiceAccountKeysRequest) ProtoMessage() {}
 
 func (x *ListServiceAccountKeysRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[5]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -322,7 +381,7 @@ func (x *ListServiceAccountKeysRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListServiceAccountKeysRequest.ProtoReflect.Descriptor instead.
 func (*ListServiceAccountKeysRequest) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{5}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ListServiceAccountKeysRequest) GetParent() string {
@@ -350,7 +409,7 @@ type ListServiceAccountKeysResponse struct {
 
 func (x *ListServiceAccountKeysResponse) Reset() {
 	*x = ListServiceAccountKeysResponse{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[6]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[7]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -362,7 +421,7 @@ func (x *ListServiceAccountKeysResponse) String() string {
 func (*ListServiceAccountKeysResponse) ProtoMessage() {}
 
 func (x *ListServiceAccountKeysResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[6]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[7]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -375,7 +434,7 @@ func (x *ListServiceAccountKeysResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ListServiceAccountKeysResponse.ProtoReflect.Descriptor instead.
 func (*ListServiceAccountKeysResponse) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{6}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{7}
 }
 
 func (x *ListServiceAccountKeysResponse) GetKeys() []*ServiceAccountKey {
@@ -397,7 +456,7 @@ type GetServiceAccountKeyRequest struct {
 
 func (x *GetServiceAccountKeyRequest) Reset() {
 	*x = GetServiceAccountKeyRequest{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[7]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[8]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -409,7 +468,7 @@ func (x *GetServiceAccountKeyRequest) String() string {
 func (*GetServiceAccountKeyRequest) ProtoMessage() {}
 
 func (x *GetServiceAccountKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[7]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[8]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -422,7 +481,7 @@ func (x *GetServiceAccountKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GetServiceAccountKeyRequest.ProtoReflect.Descriptor instead.
 func (*GetServiceAccountKeyRequest) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{7}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{8}
 }
 
 func (x *GetServiceAccountKeyRequest) GetName() string {
@@ -450,7 +509,7 @@ type CreateServiceAccountKeyRequest struct {
 
 func (x *CreateServiceAccountKeyRequest) Reset() {
 	*x = CreateServiceAccountKeyRequest{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[8]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[9]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -462,7 +521,7 @@ func (x *CreateServiceAccountKeyRequest) String() string {
 func (*CreateServiceAccountKeyRequest) ProtoMessage() {}
 
 func (x *CreateServiceAccountKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[8]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[9]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -475,7 +534,7 @@ func (x *CreateServiceAccountKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use CreateServiceAccountKeyRequest.ProtoReflect.Descriptor instead.
 func (*CreateServiceAccountKeyRequest) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{8}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{9}
 }
 
 func (x *CreateServiceAccountKeyRequest) GetParent() string {
@@ -511,7 +570,7 @@ type DeleteServiceAccountKeyRequest struct {
 
 func (x *DeleteServiceAccountKeyRequest) Reset() {
 	*x = DeleteServiceAccountKeyRequest{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[9]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[10]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -523,7 +582,7 @@ func (x *DeleteServiceAccountKeyRequest) String() string {
 func (*DeleteServiceAccountKeyRequest) ProtoMessage() {}
 
 func (x *DeleteServiceAccountKeyRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[9]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[10]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -536,7 +595,7 @@ func (x *DeleteServiceAccountKeyRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DeleteServiceAccountKeyRequest.ProtoReflect.Descriptor instead.
 func (*DeleteServiceAccountKeyRequest) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{9}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{10}
 }
 
 func (x *DeleteServiceAccountKeyRequest) GetName() string {
@@ -563,7 +622,7 @@ type GenerateAccessTokenRequest struct {
 
 func (x *GenerateAccessTokenRequest) Reset() {
 	*x = GenerateAccessTokenRequest{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[10]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[11]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -575,7 +634,7 @@ func (x *GenerateAccessTokenRequest) String() string {
 func (*GenerateAccessTokenRequest) ProtoMessage() {}
 
 func (x *GenerateAccessTokenRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[10]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[11]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -588,7 +647,7 @@ func (x *GenerateAccessTokenRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateAccessTokenRequest.ProtoReflect.Descriptor instead.
 func (*GenerateAccessTokenRequest) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{10}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{11}
 }
 
 func (x *GenerateAccessTokenRequest) GetName() string {
@@ -628,7 +687,7 @@ type GenerateAccessTokenResponse struct {
 
 func (x *GenerateAccessTokenResponse) Reset() {
 	*x = GenerateAccessTokenResponse{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[11]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[12]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -640,7 +699,7 @@ func (x *GenerateAccessTokenResponse) String() string {
 func (*GenerateAccessTokenResponse) ProtoMessage() {}
 
 func (x *GenerateAccessTokenResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[11]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[12]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -653,7 +712,7 @@ func (x *GenerateAccessTokenResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use GenerateAccessTokenResponse.ProtoReflect.Descriptor instead.
 func (*GenerateAccessTokenResponse) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{11}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{12}
 }
 
 func (x *GenerateAccessTokenResponse) GetAccessToken() string {
@@ -697,7 +756,7 @@ type SignJwtRequest struct {
 
 func (x *SignJwtRequest) Reset() {
 	*x = SignJwtRequest{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[12]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[13]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -709,7 +768,7 @@ func (x *SignJwtRequest) String() string {
 func (*SignJwtRequest) ProtoMessage() {}
 
 func (x *SignJwtRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[12]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[13]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -722,7 +781,7 @@ func (x *SignJwtRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignJwtRequest.ProtoReflect.Descriptor instead.
 func (*SignJwtRequest) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{12}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{13}
 }
 
 func (x *SignJwtRequest) GetName() string {
@@ -754,7 +813,7 @@ type SignJwtResponse struct {
 
 func (x *SignJwtResponse) Reset() {
 	*x = SignJwtResponse{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[13]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[14]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -766,7 +825,7 @@ func (x *SignJwtResponse) String() string {
 func (*SignJwtResponse) ProtoMessage() {}
 
 func (x *SignJwtResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[13]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[14]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -779,7 +838,7 @@ func (x *SignJwtResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignJwtResponse.ProtoReflect.Descriptor instead.
 func (*SignJwtResponse) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{13}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{14}
 }
 
 func (x *SignJwtResponse) GetKeyId() string {
@@ -810,7 +869,7 @@ type SignBlobRequest struct {
 
 func (x *SignBlobRequest) Reset() {
 	*x = SignBlobRequest{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[14]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[15]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -822,7 +881,7 @@ func (x *SignBlobRequest) String() string {
 func (*SignBlobRequest) ProtoMessage() {}
 
 func (x *SignBlobRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[14]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[15]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -835,7 +894,7 @@ func (x *SignBlobRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignBlobRequest.ProtoReflect.Descriptor instead.
 func (*SignBlobRequest) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{14}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{15}
 }
 
 func (x *SignBlobRequest) GetName() string {
@@ -866,7 +925,7 @@ type SignBlobResponse struct {
 
 func (x *SignBlobResponse) Reset() {
 	*x = SignBlobResponse{}
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[15]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[16]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -878,7 +937,7 @@ func (x *SignBlobResponse) String() string {
 func (*SignBlobResponse) ProtoMessage() {}
 
 func (x *SignBlobResponse) ProtoReflect() protoreflect.Message {
-	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[15]
+	mi := &file_cbws_iam_v1alpha1_iam_proto_msgTypes[16]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -891,7 +950,7 @@ func (x *SignBlobResponse) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use SignBlobResponse.ProtoReflect.Descriptor instead.
 func (*SignBlobResponse) Descriptor() ([]byte, []int) {
-	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{15}
+	return file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP(), []int{16}
 }
 
 func (x *SignBlobResponse) GetKeyId() string {
@@ -912,7 +971,7 @@ var File_cbws_iam_v1alpha1_iam_proto protoreflect.FileDescriptor
 
 const file_cbws_iam_v1alpha1_iam_proto_rawDesc = "" +
 	"\n" +
-	"\x1bcbws/iam/v1alpha1/iam.proto\x12\x11cbws.iam.v1alpha1\x1a'cbws/iam/options/v1alpha1/options.proto\x1a%cbws/iam/policy/v1alpha1/policy.proto\x1a/cbws/iam/policy/v1alpha1/request_response.proto\x1a'cbws/iam/v1alpha1/service_account.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"X\n" +
+	"\x1bcbws/iam/v1alpha1/iam.proto\x12\x11cbws.iam.v1alpha1\x1a'cbws/iam/options/v1alpha1/options.proto\x1a%cbws/iam/policy/v1alpha1/policy.proto\x1a/cbws/iam/policy/v1alpha1/request_response.proto\x1a'cbws/iam/v1alpha1/service_account.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1egoogle/protobuf/duration.proto\x1a\x1bgoogle/protobuf/empty.proto\x1a google/protobuf/field_mask.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"X\n" +
 	"\x1aListServiceAccountsRequest\x12:\n" +
 	"\x06parent\x18\x01 \x01(\tB\"\xe2A\x01\x02\xfaA\x1b\n" +
 	"\x19projects.cbws.xyz/ProjectR\x06parent\"\\\n" +
@@ -926,7 +985,11 @@ const file_cbws_iam_v1alpha1_iam_proto_rawDesc = "" +
 	"\x19projects.cbws.xyz/ProjectR\x06parent\x12#\n" +
 	"\n" +
 	"account_id\x18\x02 \x01(\tB\x04\xe2A\x01\x02R\taccountId\x12P\n" +
-	"\x0fservice_account\x18\x03 \x01(\v2!.cbws.iam.v1alpha1.ServiceAccountB\x04\xe2A\x01\x01R\x0eserviceAccount\"W\n" +
+	"\x0fservice_account\x18\x03 \x01(\v2!.cbws.iam.v1alpha1.ServiceAccountB\x04\xe2A\x01\x01R\x0eserviceAccount\"\xb2\x01\n" +
+	"\x1bUpdateServiceAccountRequest\x12P\n" +
+	"\x0fservice_account\x18\x01 \x01(\v2!.cbws.iam.v1alpha1.ServiceAccountB\x04\xe2A\x01\x02R\x0eserviceAccount\x12A\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x04\xe2A\x01\x01R\n" +
+	"updateMask\"W\n" +
 	"\x1bDeleteServiceAccountRequest\x128\n" +
 	"\x04name\x18\x01 \x01(\tB$\xe2A\x01\x02\xfaA\x1d\n" +
 	"\x1biam.cbws.xyz/ServiceAccountR\x04name\"\xaa\x01\n" +
@@ -972,12 +1035,13 @@ const file_cbws_iam_v1alpha1_iam_proto_rawDesc = "" +
 	"\x10SignBlobResponse\x12\x15\n" +
 	"\x06key_id\x18\x01 \x01(\tR\x05keyId\x12\x1f\n" +
 	"\vsigned_blob\x18\x04 \x01(\fR\n" +
-	"signedBlob2\xa3\x15\n" +
+	"signedBlob2\xfd\x16\n" +
 	"\n" +
 	"IAMService\x12\xce\x01\n" +
 	"\x13ListServiceAccounts\x12-.cbws.iam.v1alpha1.ListServiceAccountsRequest\x1a..cbws.iam.v1alpha1.ListServiceAccountsResponse\"X\xdaA\x06parent\x82\xb3\x1b\x0eServiceAccount\x8a\xb3\x1b\x04list\x82\xd3\xe4\x93\x02/\x12-/v1alpha1/{parent=projects/*}/serviceAccounts\x12\xba\x01\n" +
 	"\x11GetServiceAccount\x12+.cbws.iam.v1alpha1.GetServiceAccountRequest\x1a!.cbws.iam.v1alpha1.ServiceAccount\"U\xdaA\x04name\x82\xb3\x1b\x0eServiceAccount\x8a\xb3\x1b\x03get\x82\xd3\xe4\x93\x02/\x12-/v1alpha1/{name=projects/*/serviceAccounts/*}\x12\xb9\x01\n" +
-	"\x14CreateServiceAccount\x12..cbws.iam.v1alpha1.CreateServiceAccountRequest\x1a!.cbws.iam.v1alpha1.ServiceAccount\"N\x82\xb3\x1b\x0eServiceAccount\x8a\xb3\x1b\x06create\x82\xd3\xe4\x93\x02,:\x01*\"'/v1/{parent=projects/*}/serviceAccounts\x12\xb2\x01\n" +
+	"\x14CreateServiceAccount\x12..cbws.iam.v1alpha1.CreateServiceAccountRequest\x1a!.cbws.iam.v1alpha1.ServiceAccount\"N\x82\xb3\x1b\x0eServiceAccount\x8a\xb3\x1b\x06create\x82\xd3\xe4\x93\x02,:\x01*\"'/v1/{parent=projects/*}/serviceAccounts\x12\xd7\x01\n" +
+	"\x14UpdateServiceAccount\x12..cbws.iam.v1alpha1.UpdateServiceAccountRequest\x1a!.cbws.iam.v1alpha1.ServiceAccount\"l\x82\xb3\x1b\x0eServiceAccount\x8a\xb3\x1b\x06update\x82\xd3\xe4\x93\x02J:\x0fservice_account27/v1/{service_account.name=projects/*/serviceAccounts/*}\x12\xb2\x01\n" +
 	"\x14DeleteServiceAccount\x12..cbws.iam.v1alpha1.DeleteServiceAccountRequest\x1a\x16.google.protobuf.Empty\"R\xdaA\x04name\x82\xb3\x1b\x0eServiceAccount\x8a\xb3\x1b\x06delete\x82\xd3\xe4\x93\x02)*'/v1/{name=projects/*/serviceAccounts/*}\x12\x86\x02\n" +
 	"\x13GenerateAccessToken\x12-.cbws.iam.v1alpha1.GenerateAccessTokenRequest\x1a..cbws.iam.v1alpha1.GenerateAccessTokenResponse\"\x8f\x01\xdaA\x1dname,delegates,scope,lifetime\x82\xb3\x1b\x0eServiceAccount\x8a\xb3\x1b\x13generateAccessToken\x82\xd3\xe4\x93\x02@:\x01*\";/v1/{name=projects/*/serviceAccounts/*}:generateAccessToken\x12\xc2\x01\n" +
 	"\aSignJwt\x12!.cbws.iam.v1alpha1.SignJwtRequest\x1a\".cbws.iam.v1alpha1.SignJwtResponse\"p\xdaA\x16name,delegates,payload\x82\xb3\x1b\x0eServiceAccount\x8a\xb3\x1b\asignJwt\x82\xd3\xe4\x93\x024:\x01*\"//v1/{name=projects/*/serviceAccounts/*}:signJwt\x12\xc7\x01\n" +
@@ -1003,76 +1067,82 @@ func file_cbws_iam_v1alpha1_iam_proto_rawDescGZIP() []byte {
 	return file_cbws_iam_v1alpha1_iam_proto_rawDescData
 }
 
-var file_cbws_iam_v1alpha1_iam_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_cbws_iam_v1alpha1_iam_proto_msgTypes = make([]protoimpl.MessageInfo, 17)
 var file_cbws_iam_v1alpha1_iam_proto_goTypes = []any{
 	(*ListServiceAccountsRequest)(nil),     // 0: cbws.iam.v1alpha1.ListServiceAccountsRequest
 	(*ListServiceAccountsResponse)(nil),    // 1: cbws.iam.v1alpha1.ListServiceAccountsResponse
 	(*GetServiceAccountRequest)(nil),       // 2: cbws.iam.v1alpha1.GetServiceAccountRequest
 	(*CreateServiceAccountRequest)(nil),    // 3: cbws.iam.v1alpha1.CreateServiceAccountRequest
-	(*DeleteServiceAccountRequest)(nil),    // 4: cbws.iam.v1alpha1.DeleteServiceAccountRequest
-	(*ListServiceAccountKeysRequest)(nil),  // 5: cbws.iam.v1alpha1.ListServiceAccountKeysRequest
-	(*ListServiceAccountKeysResponse)(nil), // 6: cbws.iam.v1alpha1.ListServiceAccountKeysResponse
-	(*GetServiceAccountKeyRequest)(nil),    // 7: cbws.iam.v1alpha1.GetServiceAccountKeyRequest
-	(*CreateServiceAccountKeyRequest)(nil), // 8: cbws.iam.v1alpha1.CreateServiceAccountKeyRequest
-	(*DeleteServiceAccountKeyRequest)(nil), // 9: cbws.iam.v1alpha1.DeleteServiceAccountKeyRequest
-	(*GenerateAccessTokenRequest)(nil),     // 10: cbws.iam.v1alpha1.GenerateAccessTokenRequest
-	(*GenerateAccessTokenResponse)(nil),    // 11: cbws.iam.v1alpha1.GenerateAccessTokenResponse
-	(*SignJwtRequest)(nil),                 // 12: cbws.iam.v1alpha1.SignJwtRequest
-	(*SignJwtResponse)(nil),                // 13: cbws.iam.v1alpha1.SignJwtResponse
-	(*SignBlobRequest)(nil),                // 14: cbws.iam.v1alpha1.SignBlobRequest
-	(*SignBlobResponse)(nil),               // 15: cbws.iam.v1alpha1.SignBlobResponse
-	(*ServiceAccount)(nil),                 // 16: cbws.iam.v1alpha1.ServiceAccount
-	(ServiceAccountKeyType)(0),             // 17: cbws.iam.v1alpha1.ServiceAccountKeyType
-	(*ServiceAccountKey)(nil),              // 18: cbws.iam.v1alpha1.ServiceAccountKey
-	(ServiceAccountPrivateKeyType)(0),      // 19: cbws.iam.v1alpha1.ServiceAccountPrivateKeyType
-	(ServiceAccountKeyAlgorithm)(0),        // 20: cbws.iam.v1alpha1.ServiceAccountKeyAlgorithm
-	(*durationpb.Duration)(nil),            // 21: google.protobuf.Duration
-	(*timestamppb.Timestamp)(nil),          // 22: google.protobuf.Timestamp
-	(*v1alpha1.GetPolicyRequest)(nil),      // 23: cbws.iam.policy.v1alpha1.GetPolicyRequest
-	(*v1alpha1.SetPolicyRequest)(nil),      // 24: cbws.iam.policy.v1alpha1.SetPolicyRequest
-	(*emptypb.Empty)(nil),                  // 25: google.protobuf.Empty
-	(*v1alpha1.Policy)(nil),                // 26: cbws.iam.policy.v1alpha1.Policy
+	(*UpdateServiceAccountRequest)(nil),    // 4: cbws.iam.v1alpha1.UpdateServiceAccountRequest
+	(*DeleteServiceAccountRequest)(nil),    // 5: cbws.iam.v1alpha1.DeleteServiceAccountRequest
+	(*ListServiceAccountKeysRequest)(nil),  // 6: cbws.iam.v1alpha1.ListServiceAccountKeysRequest
+	(*ListServiceAccountKeysResponse)(nil), // 7: cbws.iam.v1alpha1.ListServiceAccountKeysResponse
+	(*GetServiceAccountKeyRequest)(nil),    // 8: cbws.iam.v1alpha1.GetServiceAccountKeyRequest
+	(*CreateServiceAccountKeyRequest)(nil), // 9: cbws.iam.v1alpha1.CreateServiceAccountKeyRequest
+	(*DeleteServiceAccountKeyRequest)(nil), // 10: cbws.iam.v1alpha1.DeleteServiceAccountKeyRequest
+	(*GenerateAccessTokenRequest)(nil),     // 11: cbws.iam.v1alpha1.GenerateAccessTokenRequest
+	(*GenerateAccessTokenResponse)(nil),    // 12: cbws.iam.v1alpha1.GenerateAccessTokenResponse
+	(*SignJwtRequest)(nil),                 // 13: cbws.iam.v1alpha1.SignJwtRequest
+	(*SignJwtResponse)(nil),                // 14: cbws.iam.v1alpha1.SignJwtResponse
+	(*SignBlobRequest)(nil),                // 15: cbws.iam.v1alpha1.SignBlobRequest
+	(*SignBlobResponse)(nil),               // 16: cbws.iam.v1alpha1.SignBlobResponse
+	(*ServiceAccount)(nil),                 // 17: cbws.iam.v1alpha1.ServiceAccount
+	(*fieldmaskpb.FieldMask)(nil),          // 18: google.protobuf.FieldMask
+	(ServiceAccountKeyType)(0),             // 19: cbws.iam.v1alpha1.ServiceAccountKeyType
+	(*ServiceAccountKey)(nil),              // 20: cbws.iam.v1alpha1.ServiceAccountKey
+	(ServiceAccountPrivateKeyType)(0),      // 21: cbws.iam.v1alpha1.ServiceAccountPrivateKeyType
+	(ServiceAccountKeyAlgorithm)(0),        // 22: cbws.iam.v1alpha1.ServiceAccountKeyAlgorithm
+	(*durationpb.Duration)(nil),            // 23: google.protobuf.Duration
+	(*timestamppb.Timestamp)(nil),          // 24: google.protobuf.Timestamp
+	(*v1alpha1.GetPolicyRequest)(nil),      // 25: cbws.iam.policy.v1alpha1.GetPolicyRequest
+	(*v1alpha1.SetPolicyRequest)(nil),      // 26: cbws.iam.policy.v1alpha1.SetPolicyRequest
+	(*emptypb.Empty)(nil),                  // 27: google.protobuf.Empty
+	(*v1alpha1.Policy)(nil),                // 28: cbws.iam.policy.v1alpha1.Policy
 }
 var file_cbws_iam_v1alpha1_iam_proto_depIdxs = []int32{
-	16, // 0: cbws.iam.v1alpha1.ListServiceAccountsResponse.accounts:type_name -> cbws.iam.v1alpha1.ServiceAccount
-	16, // 1: cbws.iam.v1alpha1.CreateServiceAccountRequest.service_account:type_name -> cbws.iam.v1alpha1.ServiceAccount
-	17, // 2: cbws.iam.v1alpha1.ListServiceAccountKeysRequest.key_types:type_name -> cbws.iam.v1alpha1.ServiceAccountKeyType
-	18, // 3: cbws.iam.v1alpha1.ListServiceAccountKeysResponse.keys:type_name -> cbws.iam.v1alpha1.ServiceAccountKey
-	19, // 4: cbws.iam.v1alpha1.CreateServiceAccountKeyRequest.private_key_type:type_name -> cbws.iam.v1alpha1.ServiceAccountPrivateKeyType
-	20, // 5: cbws.iam.v1alpha1.CreateServiceAccountKeyRequest.key_algorithm:type_name -> cbws.iam.v1alpha1.ServiceAccountKeyAlgorithm
-	21, // 6: cbws.iam.v1alpha1.GenerateAccessTokenRequest.lifetime:type_name -> google.protobuf.Duration
-	22, // 7: cbws.iam.v1alpha1.GenerateAccessTokenResponse.expire_time:type_name -> google.protobuf.Timestamp
-	0,  // 8: cbws.iam.v1alpha1.IAMService.ListServiceAccounts:input_type -> cbws.iam.v1alpha1.ListServiceAccountsRequest
-	2,  // 9: cbws.iam.v1alpha1.IAMService.GetServiceAccount:input_type -> cbws.iam.v1alpha1.GetServiceAccountRequest
-	3,  // 10: cbws.iam.v1alpha1.IAMService.CreateServiceAccount:input_type -> cbws.iam.v1alpha1.CreateServiceAccountRequest
-	4,  // 11: cbws.iam.v1alpha1.IAMService.DeleteServiceAccount:input_type -> cbws.iam.v1alpha1.DeleteServiceAccountRequest
-	10, // 12: cbws.iam.v1alpha1.IAMService.GenerateAccessToken:input_type -> cbws.iam.v1alpha1.GenerateAccessTokenRequest
-	12, // 13: cbws.iam.v1alpha1.IAMService.SignJwt:input_type -> cbws.iam.v1alpha1.SignJwtRequest
-	14, // 14: cbws.iam.v1alpha1.IAMService.SignBlob:input_type -> cbws.iam.v1alpha1.SignBlobRequest
-	5,  // 15: cbws.iam.v1alpha1.IAMService.ListServiceAccountKeys:input_type -> cbws.iam.v1alpha1.ListServiceAccountKeysRequest
-	7,  // 16: cbws.iam.v1alpha1.IAMService.GetServiceAccountKey:input_type -> cbws.iam.v1alpha1.GetServiceAccountKeyRequest
-	8,  // 17: cbws.iam.v1alpha1.IAMService.CreateServiceAccountKey:input_type -> cbws.iam.v1alpha1.CreateServiceAccountKeyRequest
-	9,  // 18: cbws.iam.v1alpha1.IAMService.DeleteServiceAccountKey:input_type -> cbws.iam.v1alpha1.DeleteServiceAccountKeyRequest
-	23, // 19: cbws.iam.v1alpha1.IAMService.GetPolicy:input_type -> cbws.iam.policy.v1alpha1.GetPolicyRequest
-	24, // 20: cbws.iam.v1alpha1.IAMService.SetPolicy:input_type -> cbws.iam.policy.v1alpha1.SetPolicyRequest
-	1,  // 21: cbws.iam.v1alpha1.IAMService.ListServiceAccounts:output_type -> cbws.iam.v1alpha1.ListServiceAccountsResponse
-	16, // 22: cbws.iam.v1alpha1.IAMService.GetServiceAccount:output_type -> cbws.iam.v1alpha1.ServiceAccount
-	16, // 23: cbws.iam.v1alpha1.IAMService.CreateServiceAccount:output_type -> cbws.iam.v1alpha1.ServiceAccount
-	25, // 24: cbws.iam.v1alpha1.IAMService.DeleteServiceAccount:output_type -> google.protobuf.Empty
-	11, // 25: cbws.iam.v1alpha1.IAMService.GenerateAccessToken:output_type -> cbws.iam.v1alpha1.GenerateAccessTokenResponse
-	13, // 26: cbws.iam.v1alpha1.IAMService.SignJwt:output_type -> cbws.iam.v1alpha1.SignJwtResponse
-	15, // 27: cbws.iam.v1alpha1.IAMService.SignBlob:output_type -> cbws.iam.v1alpha1.SignBlobResponse
-	6,  // 28: cbws.iam.v1alpha1.IAMService.ListServiceAccountKeys:output_type -> cbws.iam.v1alpha1.ListServiceAccountKeysResponse
-	18, // 29: cbws.iam.v1alpha1.IAMService.GetServiceAccountKey:output_type -> cbws.iam.v1alpha1.ServiceAccountKey
-	18, // 30: cbws.iam.v1alpha1.IAMService.CreateServiceAccountKey:output_type -> cbws.iam.v1alpha1.ServiceAccountKey
-	25, // 31: cbws.iam.v1alpha1.IAMService.DeleteServiceAccountKey:output_type -> google.protobuf.Empty
-	26, // 32: cbws.iam.v1alpha1.IAMService.GetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
-	26, // 33: cbws.iam.v1alpha1.IAMService.SetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
-	21, // [21:34] is the sub-list for method output_type
-	8,  // [8:21] is the sub-list for method input_type
-	8,  // [8:8] is the sub-list for extension type_name
-	8,  // [8:8] is the sub-list for extension extendee
-	0,  // [0:8] is the sub-list for field type_name
+	17, // 0: cbws.iam.v1alpha1.ListServiceAccountsResponse.accounts:type_name -> cbws.iam.v1alpha1.ServiceAccount
+	17, // 1: cbws.iam.v1alpha1.CreateServiceAccountRequest.service_account:type_name -> cbws.iam.v1alpha1.ServiceAccount
+	17, // 2: cbws.iam.v1alpha1.UpdateServiceAccountRequest.service_account:type_name -> cbws.iam.v1alpha1.ServiceAccount
+	18, // 3: cbws.iam.v1alpha1.UpdateServiceAccountRequest.update_mask:type_name -> google.protobuf.FieldMask
+	19, // 4: cbws.iam.v1alpha1.ListServiceAccountKeysRequest.key_types:type_name -> cbws.iam.v1alpha1.ServiceAccountKeyType
+	20, // 5: cbws.iam.v1alpha1.ListServiceAccountKeysResponse.keys:type_name -> cbws.iam.v1alpha1.ServiceAccountKey
+	21, // 6: cbws.iam.v1alpha1.CreateServiceAccountKeyRequest.private_key_type:type_name -> cbws.iam.v1alpha1.ServiceAccountPrivateKeyType
+	22, // 7: cbws.iam.v1alpha1.CreateServiceAccountKeyRequest.key_algorithm:type_name -> cbws.iam.v1alpha1.ServiceAccountKeyAlgorithm
+	23, // 8: cbws.iam.v1alpha1.GenerateAccessTokenRequest.lifetime:type_name -> google.protobuf.Duration
+	24, // 9: cbws.iam.v1alpha1.GenerateAccessTokenResponse.expire_time:type_name -> google.protobuf.Timestamp
+	0,  // 10: cbws.iam.v1alpha1.IAMService.ListServiceAccounts:input_type -> cbws.iam.v1alpha1.ListServiceAccountsRequest
+	2,  // 11: cbws.iam.v1alpha1.IAMService.GetServiceAccount:input_type -> cbws.iam.v1alpha1.GetServiceAccountRequest
+	3,  // 12: cbws.iam.v1alpha1.IAMService.CreateServiceAccount:input_type -> cbws.iam.v1alpha1.CreateServiceAccountRequest
+	4,  // 13: cbws.iam.v1alpha1.IAMService.UpdateServiceAccount:input_type -> cbws.iam.v1alpha1.UpdateServiceAccountRequest
+	5,  // 14: cbws.iam.v1alpha1.IAMService.DeleteServiceAccount:input_type -> cbws.iam.v1alpha1.DeleteServiceAccountRequest
+	11, // 15: cbws.iam.v1alpha1.IAMService.GenerateAccessToken:input_type -> cbws.iam.v1alpha1.GenerateAccessTokenRequest
+	13, // 16: cbws.iam.v1alpha1.IAMService.SignJwt:input_type -> cbws.iam.v1alpha1.SignJwtRequest
+	15, // 17: cbws.iam.v1alpha1.IAMService.SignBlob:input_type -> cbws.iam.v1alpha1.SignBlobRequest
+	6,  // 18: cbws.iam.v1alpha1.IAMService.ListServiceAccountKeys:input_type -> cbws.iam.v1alpha1.ListServiceAccountKeysRequest
+	8,  // 19: cbws.iam.v1alpha1.IAMService.GetServiceAccountKey:input_type -> cbws.iam.v1alpha1.GetServiceAccountKeyRequest
+	9,  // 20: cbws.iam.v1alpha1.IAMService.CreateServiceAccountKey:input_type -> cbws.iam.v1alpha1.CreateServiceAccountKeyRequest
+	10, // 21: cbws.iam.v1alpha1.IAMService.DeleteServiceAccountKey:input_type -> cbws.iam.v1alpha1.DeleteServiceAccountKeyRequest
+	25, // 22: cbws.iam.v1alpha1.IAMService.GetPolicy:input_type -> cbws.iam.policy.v1alpha1.GetPolicyRequest
+	26, // 23: cbws.iam.v1alpha1.IAMService.SetPolicy:input_type -> cbws.iam.policy.v1alpha1.SetPolicyRequest
+	1,  // 24: cbws.iam.v1alpha1.IAMService.ListServiceAccounts:output_type -> cbws.iam.v1alpha1.ListServiceAccountsResponse
+	17, // 25: cbws.iam.v1alpha1.IAMService.GetServiceAccount:output_type -> cbws.iam.v1alpha1.ServiceAccount
+	17, // 26: cbws.iam.v1alpha1.IAMService.CreateServiceAccount:output_type -> cbws.iam.v1alpha1.ServiceAccount
+	17, // 27: cbws.iam.v1alpha1.IAMService.UpdateServiceAccount:output_type -> cbws.iam.v1alpha1.ServiceAccount
+	27, // 28: cbws.iam.v1alpha1.IAMService.DeleteServiceAccount:output_type -> google.protobuf.Empty
+	12, // 29: cbws.iam.v1alpha1.IAMService.GenerateAccessToken:output_type -> cbws.iam.v1alpha1.GenerateAccessTokenResponse
+	14, // 30: cbws.iam.v1alpha1.IAMService.SignJwt:output_type -> cbws.iam.v1alpha1.SignJwtResponse
+	16, // 31: cbws.iam.v1alpha1.IAMService.SignBlob:output_type -> cbws.iam.v1alpha1.SignBlobResponse
+	7,  // 32: cbws.iam.v1alpha1.IAMService.ListServiceAccountKeys:output_type -> cbws.iam.v1alpha1.ListServiceAccountKeysResponse
+	20, // 33: cbws.iam.v1alpha1.IAMService.GetServiceAccountKey:output_type -> cbws.iam.v1alpha1.ServiceAccountKey
+	20, // 34: cbws.iam.v1alpha1.IAMService.CreateServiceAccountKey:output_type -> cbws.iam.v1alpha1.ServiceAccountKey
+	27, // 35: cbws.iam.v1alpha1.IAMService.DeleteServiceAccountKey:output_type -> google.protobuf.Empty
+	28, // 36: cbws.iam.v1alpha1.IAMService.GetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
+	28, // 37: cbws.iam.v1alpha1.IAMService.SetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
+	24, // [24:38] is the sub-list for method output_type
+	10, // [10:24] is the sub-list for method input_type
+	10, // [10:10] is the sub-list for extension type_name
+	10, // [10:10] is the sub-list for extension extendee
+	0,  // [0:10] is the sub-list for field type_name
 }
 
 func init() { file_cbws_iam_v1alpha1_iam_proto_init() }
@@ -1087,7 +1157,7 @@ func file_cbws_iam_v1alpha1_iam_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cbws_iam_v1alpha1_iam_proto_rawDesc), len(file_cbws_iam_v1alpha1_iam_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   17,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
