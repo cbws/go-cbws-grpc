@@ -37,7 +37,16 @@ type Project struct {
 	// organization's UUID.
 	Organization string `protobuf:"bytes,3,opt,name=organization,proto3" json:"organization,omitempty"`
 	// The unique and stable ID of the project, a UUID.
-	UniqueId      string `protobuf:"bytes,4,opt,name=unique_id,json=uniqueId,proto3" json:"unique_id,omitempty"`
+	UniqueId string `protobuf:"bytes,4,opt,name=unique_id,json=uniqueId,proto3" json:"unique_id,omitempty"`
+	// The direct parent of the project: its organization, in the form
+	// `organizations/{organization}`, or a folder in it, in the form
+	// `folders/{folder}`. `organization` stays the organization however deep
+	// the folder is. Change it with
+	// [MoveProject][cbws.projects.v1alpha1.ProjectsService.MoveProject].
+	Parent string `protobuf:"bytes,5,opt,name=parent,proto3" json:"parent,omitempty"`
+	// A checksum of the project, for optimistic concurrency control on
+	// updates and moves.
+	Etag          string `protobuf:"bytes,6,opt,name=etag,proto3" json:"etag,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -100,16 +109,32 @@ func (x *Project) GetUniqueId() string {
 	return ""
 }
 
+func (x *Project) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *Project) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
 var File_cbws_projects_v1alpha1_project_proto protoreflect.FileDescriptor
 
 const file_cbws_projects_v1alpha1_project_proto_rawDesc = "" +
 	"\n" +
-	"$cbws/projects/v1alpha1/project.proto\x12\x16cbws.projects.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\"\xc7\x01\n" +
+	"$cbws/projects/v1alpha1/project.proto\x12\x16cbws.projects.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\"\xf9\x01\n" +
 	"\aProject\x12\x12\n" +
 	"\x04name\x18\x01 \x01(\tR\x04name\x12'\n" +
 	"\fdisplay_name\x18\x02 \x01(\tB\x04\xe2A\x01\x01R\vdisplayName\x12(\n" +
 	"\forganization\x18\x03 \x01(\tB\x04\xe2A\x01\x03R\forganization\x12!\n" +
-	"\tunique_id\x18\x04 \x01(\tB\x04\xe2A\x01\x03R\buniqueId:2\xeaA/\n" +
+	"\tunique_id\x18\x04 \x01(\tB\x04\xe2A\x01\x03R\buniqueId\x12\x1c\n" +
+	"\x06parent\x18\x05 \x01(\tB\x04\xe2A\x01\x03R\x06parent\x12\x12\n" +
+	"\x04etag\x18\x06 \x01(\tR\x04etag:2\xeaA/\n" +
 	"\x19projects.cbws.xyz/Project\x12\x12projects/{project}B\xc9\x01\n" +
 	"\x1acom.cbws.projects.v1alpha1B\fProjectProtoP\x01Z#go.cbws.cloud/api/projects/v1alpha1\xa2\x02\x03CPX\xaa\x02\x16Cbws.Projects.V1alpha1\xca\x02\x16Cbws\\Projects\\V1alpha1\xe2\x02\"Cbws\\Projects\\V1alpha1\\GPBMetadata\xea\x02\x18Cbws::Projects::V1alpha1b\x06proto3"
 

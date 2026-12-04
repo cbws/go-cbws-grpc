@@ -29,9 +29,12 @@ const (
 // The project create request.
 type CreateProjectRequest struct {
 	state protoimpl.MessageState `protogen:"open.v1"`
-	// Required. The organization to create the project in, as a full resource
-	// name in the form
-	// `//organizations.cloudbear.nl/organizations/{organization}`.
+	// Required. Where to create the project: an organization, as a full
+	// resource name in the form
+	// `//organizations.cloudbear.nl/organizations/{organization}`, or a folder
+	// in it, in the form `folders/{folder}` or
+	// `//projects.cbws.xyz/folders/{folder}`. A folder that does not exist
+	// fails with NOT_FOUND.
 	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
 	// Required. The ID of the project, without the `projects/` prefix, such
 	// as `my-project`. It is unique across CBWS and cannot be changed. It is
@@ -399,14 +402,135 @@ func (*DeleteProjectMetadata) Descriptor() ([]byte, []int) {
 	return file_cbws_projects_v1alpha1_projects_proto_rawDescGZIP(), []int{6}
 }
 
+// The project move request.
+type MoveProjectRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the project to move, such as
+	// `projects/my-project`.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Required. The new parent, in the form `organizations/{organization}` or
+	// `folders/{folder}`. It must be in the project's organization.
+	DestinationParent string `protobuf:"bytes,2,opt,name=destination_parent,json=destinationParent,proto3" json:"destination_parent,omitempty"`
+	// Optional. The project's `etag`. When set, the move fails with ABORTED if
+	// the project changed since it was read.
+	Etag          string `protobuf:"bytes,3,opt,name=etag,proto3" json:"etag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveProjectRequest) Reset() {
+	*x = MoveProjectRequest{}
+	mi := &file_cbws_projects_v1alpha1_projects_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveProjectRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveProjectRequest) ProtoMessage() {}
+
+func (x *MoveProjectRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_projects_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveProjectRequest.ProtoReflect.Descriptor instead.
+func (*MoveProjectRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_projects_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *MoveProjectRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MoveProjectRequest) GetDestinationParent() string {
+	if x != nil {
+		return x.DestinationParent
+	}
+	return ""
+}
+
+func (x *MoveProjectRequest) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
+// The metadata of a project move operation.
+type MoveProjectMetadata struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The parent the project was moved from.
+	SourceParent string `protobuf:"bytes,1,opt,name=source_parent,json=sourceParent,proto3" json:"source_parent,omitempty"`
+	// The parent the project was moved to.
+	DestinationParent string `protobuf:"bytes,2,opt,name=destination_parent,json=destinationParent,proto3" json:"destination_parent,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *MoveProjectMetadata) Reset() {
+	*x = MoveProjectMetadata{}
+	mi := &file_cbws_projects_v1alpha1_projects_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveProjectMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveProjectMetadata) ProtoMessage() {}
+
+func (x *MoveProjectMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_projects_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveProjectMetadata.ProtoReflect.Descriptor instead.
+func (*MoveProjectMetadata) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_projects_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *MoveProjectMetadata) GetSourceParent() string {
+	if x != nil {
+		return x.SourceParent
+	}
+	return ""
+}
+
+func (x *MoveProjectMetadata) GetDestinationParent() string {
+	if x != nil {
+		return x.DestinationParent
+	}
+	return ""
+}
+
 var File_cbws_projects_v1alpha1_projects_proto protoreflect.FileDescriptor
 
 const file_cbws_projects_v1alpha1_projects_proto_rawDesc = "" +
 	"\n" +
-	"%cbws/projects/v1alpha1/projects.proto\x12\x16cbws.projects.v1alpha1\x1a'cbws/iam/options/v1alpha1/options.proto\x1a%cbws/iam/policy/v1alpha1/policy.proto\x1a/cbws/iam/policy/v1alpha1/request_response.proto\x1a$cbws/projects/v1alpha1/project.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a#google/longrunning/operations.proto\x1a google/protobuf/field_mask.proto\"\xbb\x01\n" +
-	"\x14CreateProjectRequest\x12H\n" +
-	"\x06parent\x18\x01 \x01(\tB0\xe2A\x01\x02\xfaA)\n" +
-	"'organizations.cloudbear.nl/OrganizationR\x06parent\x12\x18\n" +
+	"%cbws/projects/v1alpha1/projects.proto\x12\x16cbws.projects.v1alpha1\x1a'cbws/iam/options/v1alpha1/options.proto\x1a%cbws/iam/policy/v1alpha1/policy.proto\x1a/cbws/iam/policy/v1alpha1/request_response.proto\x1a$cbws/projects/v1alpha1/project.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a#google/longrunning/operations.proto\x1a google/protobuf/field_mask.proto\"\x8f\x01\n" +
+	"\x14CreateProjectRequest\x12\x1c\n" +
+	"\x06parent\x18\x01 \x01(\tB\x04\xe2A\x01\x02R\x06parent\x12\x18\n" +
 	"\x04name\x18\x02 \x01(\tB\x04\xe2A\x01\x02R\x04name\x12?\n" +
 	"\aproject\x18\x03 \x01(\v2\x1f.cbws.projects.v1alpha1.ProjectB\x04\xe2A\x01\x01R\aproject\"]\n" +
 	"\x13ListProjectsRequest\x12!\n" +
@@ -426,7 +550,15 @@ const file_cbws_projects_v1alpha1_projects_proto_rawDesc = "" +
 	"\x14DeleteProjectRequest\x126\n" +
 	"\x04name\x18\x01 \x01(\tB\"\xe2A\x01\x02\xfaA\x1b\n" +
 	"\x19projects.cbws.xyz/ProjectR\x04name\"\x17\n" +
-	"\x15DeleteProjectMetadata2\xa4\v\n" +
+	"\x15DeleteProjectMetadata\"\x9b\x01\n" +
+	"\x12MoveProjectRequest\x126\n" +
+	"\x04name\x18\x01 \x01(\tB\"\xe2A\x01\x02\xfaA\x1b\n" +
+	"\x19projects.cbws.xyz/ProjectR\x04name\x123\n" +
+	"\x12destination_parent\x18\x02 \x01(\tB\x04\xe2A\x01\x02R\x11destinationParent\x12\x18\n" +
+	"\x04etag\x18\x03 \x01(\tB\x04\xe2A\x01\x01R\x04etag\"i\n" +
+	"\x13MoveProjectMetadata\x12#\n" +
+	"\rsource_parent\x18\x01 \x01(\tR\fsourceParent\x12-\n" +
+	"\x12destination_parent\x18\x02 \x01(\tR\x11destinationParent2\xa9\r\n" +
 	"\x0fProjectsService\x12\x92\x01\n" +
 	"\rCreateProject\x12,.cbws.projects.v1alpha1.CreateProjectRequest\x1a\x1f.cbws.projects.v1alpha1.Project\"2\x82\xb3\x1b\aProject\x8a\xb3\x1b\x06create\x82\xd3\xe4\x93\x02\x17:\x01*\"\x12/v1alpha1/projects\x12\x85\x01\n" +
 	"\fListProjects\x12+.cbws.projects.v1alpha1.ListProjectsRequest\x1a,.cbws.projects.v1alpha1.ListProjectsResponse\"\x1a\x82\xd3\xe4\x93\x02\x14\x12\x12/v1alpha1/projects\x12\x96\x01\n" +
@@ -434,7 +566,9 @@ const file_cbws_projects_v1alpha1_projects_proto_rawDesc = "" +
 	"GetProject\x12).cbws.projects.v1alpha1.GetProjectRequest\x1a\x1f.cbws.projects.v1alpha1.Project\"<\xdaA\x04name\x82\xb3\x1b\aProject\x8a\xb3\x1b\x03get\x82\xd3\xe4\x93\x02\x1d\x12\x1b/v1alpha1/{name=projects/*}\x12\xa3\x01\n" +
 	"\rUpdateProject\x12,.cbws.projects.v1alpha1.UpdateProjectRequest\x1a\x1f.cbws.projects.v1alpha1.Project\"C\x82\xb3\x1b\aProject\x8a\xb3\x1b\x06update\x82\xd3\xe4\x93\x02(:\x01*\"#/v1alpha1/{project.name=projects/*}\x12\xe6\x01\n" +
 	"\rDeleteProject\x12,.cbws.projects.v1alpha1.DeleteProjectRequest\x1a\x1d.google.longrunning.Operation\"\x87\x01\xcaAE\n" +
-	"\x15google.protobuf.Empty\x12,cbws.projects.v1alpha1.DeleteProjectMetadata\xdaA\x04name\x82\xb3\x1b\aProject\x8a\xb3\x1b\x06delete\x82\xd3\xe4\x93\x02\x1d*\x1b/v1alpha1/{name=projects/*}\x12\xa7\x01\n" +
+	"\x15google.protobuf.Empty\x12,cbws.projects.v1alpha1.DeleteProjectMetadata\xdaA\x04name\x82\xb3\x1b\aProject\x8a\xb3\x1b\x06delete\x82\xd3\xe4\x93\x02\x1d*\x1b/v1alpha1/{name=projects/*}\x12\x82\x02\n" +
+	"\vMoveProject\x12*.cbws.projects.v1alpha1.MoveProjectRequest\x1a\x1d.google.longrunning.Operation\"\xa7\x01\xcaAL\n" +
+	"\x1ecbws.projects.v1alpha1.Project\x12*cbws.projects.v1alpha1.MoveProjectMetadata\xdaA\x17name,destination_parent\x82\xb3\x1b\aProject\x8a\xb3\x1b\x04move\x82\xd3\xe4\x93\x02%:\x01*\" /v1alpha1/{name=projects/*}:move\x12\xa7\x01\n" +
 	"\tGetPolicy\x12*.cbws.iam.policy.v1alpha1.GetPolicyRequest\x1a .cbws.iam.policy.v1alpha1.Policy\"L\xdaA\bresource\x82\xb3\x1b\aProject\x8a\xb3\x1b\fgetIAMPolicy\x82\xd3\xe4\x93\x02 \"\x1e/v1alpha1/{resource}:getPolicy\x12\xb1\x01\n" +
 	"\tSetPolicy\x12*.cbws.iam.policy.v1alpha1.SetPolicyRequest\x1a .cbws.iam.policy.v1alpha1.Policy\"V\xdaA\x0fresource,policy\x82\xb3\x1b\aProject\x8a\xb3\x1b\fsetIAMPolicy\x82\xd3\xe4\x93\x02#:\x01*\"\x1e/v1alpha1/{resource}:setPolicy\x12\xbe\x01\n" +
 	"\x0fTestPermissions\x120.cbws.iam.policy.v1alpha1.TestPermissionsRequest\x1a1.cbws.iam.policy.v1alpha1.TestPermissionsResponse\"F\xdaA\x14resource,permissions\x82\xd3\xe4\x93\x02):\x01*\"$/v1alpha1/{resource}:testPermissions\x1a-\xcaA\x13projects.cbws.cloud\xfa\xb2\x1b\x13\n" +
@@ -453,7 +587,7 @@ func file_cbws_projects_v1alpha1_projects_proto_rawDescGZIP() []byte {
 	return file_cbws_projects_v1alpha1_projects_proto_rawDescData
 }
 
-var file_cbws_projects_v1alpha1_projects_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_cbws_projects_v1alpha1_projects_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_cbws_projects_v1alpha1_projects_proto_goTypes = []any{
 	(*CreateProjectRequest)(nil),             // 0: cbws.projects.v1alpha1.CreateProjectRequest
 	(*ListProjectsRequest)(nil),              // 1: cbws.projects.v1alpha1.ListProjectsRequest
@@ -462,38 +596,42 @@ var file_cbws_projects_v1alpha1_projects_proto_goTypes = []any{
 	(*UpdateProjectRequest)(nil),             // 4: cbws.projects.v1alpha1.UpdateProjectRequest
 	(*DeleteProjectRequest)(nil),             // 5: cbws.projects.v1alpha1.DeleteProjectRequest
 	(*DeleteProjectMetadata)(nil),            // 6: cbws.projects.v1alpha1.DeleteProjectMetadata
-	(*Project)(nil),                          // 7: cbws.projects.v1alpha1.Project
-	(*fieldmaskpb.FieldMask)(nil),            // 8: google.protobuf.FieldMask
-	(*v1alpha1.GetPolicyRequest)(nil),        // 9: cbws.iam.policy.v1alpha1.GetPolicyRequest
-	(*v1alpha1.SetPolicyRequest)(nil),        // 10: cbws.iam.policy.v1alpha1.SetPolicyRequest
-	(*v1alpha1.TestPermissionsRequest)(nil),  // 11: cbws.iam.policy.v1alpha1.TestPermissionsRequest
-	(*longrunningpb.Operation)(nil),          // 12: google.longrunning.Operation
-	(*v1alpha1.Policy)(nil),                  // 13: cbws.iam.policy.v1alpha1.Policy
-	(*v1alpha1.TestPermissionsResponse)(nil), // 14: cbws.iam.policy.v1alpha1.TestPermissionsResponse
+	(*MoveProjectRequest)(nil),               // 7: cbws.projects.v1alpha1.MoveProjectRequest
+	(*MoveProjectMetadata)(nil),              // 8: cbws.projects.v1alpha1.MoveProjectMetadata
+	(*Project)(nil),                          // 9: cbws.projects.v1alpha1.Project
+	(*fieldmaskpb.FieldMask)(nil),            // 10: google.protobuf.FieldMask
+	(*v1alpha1.GetPolicyRequest)(nil),        // 11: cbws.iam.policy.v1alpha1.GetPolicyRequest
+	(*v1alpha1.SetPolicyRequest)(nil),        // 12: cbws.iam.policy.v1alpha1.SetPolicyRequest
+	(*v1alpha1.TestPermissionsRequest)(nil),  // 13: cbws.iam.policy.v1alpha1.TestPermissionsRequest
+	(*longrunningpb.Operation)(nil),          // 14: google.longrunning.Operation
+	(*v1alpha1.Policy)(nil),                  // 15: cbws.iam.policy.v1alpha1.Policy
+	(*v1alpha1.TestPermissionsResponse)(nil), // 16: cbws.iam.policy.v1alpha1.TestPermissionsResponse
 }
 var file_cbws_projects_v1alpha1_projects_proto_depIdxs = []int32{
-	7,  // 0: cbws.projects.v1alpha1.CreateProjectRequest.project:type_name -> cbws.projects.v1alpha1.Project
-	7,  // 1: cbws.projects.v1alpha1.ListProjectsResponse.projects:type_name -> cbws.projects.v1alpha1.Project
-	7,  // 2: cbws.projects.v1alpha1.UpdateProjectRequest.project:type_name -> cbws.projects.v1alpha1.Project
-	8,  // 3: cbws.projects.v1alpha1.UpdateProjectRequest.update_mask:type_name -> google.protobuf.FieldMask
+	9,  // 0: cbws.projects.v1alpha1.CreateProjectRequest.project:type_name -> cbws.projects.v1alpha1.Project
+	9,  // 1: cbws.projects.v1alpha1.ListProjectsResponse.projects:type_name -> cbws.projects.v1alpha1.Project
+	9,  // 2: cbws.projects.v1alpha1.UpdateProjectRequest.project:type_name -> cbws.projects.v1alpha1.Project
+	10, // 3: cbws.projects.v1alpha1.UpdateProjectRequest.update_mask:type_name -> google.protobuf.FieldMask
 	0,  // 4: cbws.projects.v1alpha1.ProjectsService.CreateProject:input_type -> cbws.projects.v1alpha1.CreateProjectRequest
 	1,  // 5: cbws.projects.v1alpha1.ProjectsService.ListProjects:input_type -> cbws.projects.v1alpha1.ListProjectsRequest
 	3,  // 6: cbws.projects.v1alpha1.ProjectsService.GetProject:input_type -> cbws.projects.v1alpha1.GetProjectRequest
 	4,  // 7: cbws.projects.v1alpha1.ProjectsService.UpdateProject:input_type -> cbws.projects.v1alpha1.UpdateProjectRequest
 	5,  // 8: cbws.projects.v1alpha1.ProjectsService.DeleteProject:input_type -> cbws.projects.v1alpha1.DeleteProjectRequest
-	9,  // 9: cbws.projects.v1alpha1.ProjectsService.GetPolicy:input_type -> cbws.iam.policy.v1alpha1.GetPolicyRequest
-	10, // 10: cbws.projects.v1alpha1.ProjectsService.SetPolicy:input_type -> cbws.iam.policy.v1alpha1.SetPolicyRequest
-	11, // 11: cbws.projects.v1alpha1.ProjectsService.TestPermissions:input_type -> cbws.iam.policy.v1alpha1.TestPermissionsRequest
-	7,  // 12: cbws.projects.v1alpha1.ProjectsService.CreateProject:output_type -> cbws.projects.v1alpha1.Project
-	2,  // 13: cbws.projects.v1alpha1.ProjectsService.ListProjects:output_type -> cbws.projects.v1alpha1.ListProjectsResponse
-	7,  // 14: cbws.projects.v1alpha1.ProjectsService.GetProject:output_type -> cbws.projects.v1alpha1.Project
-	7,  // 15: cbws.projects.v1alpha1.ProjectsService.UpdateProject:output_type -> cbws.projects.v1alpha1.Project
-	12, // 16: cbws.projects.v1alpha1.ProjectsService.DeleteProject:output_type -> google.longrunning.Operation
-	13, // 17: cbws.projects.v1alpha1.ProjectsService.GetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
-	13, // 18: cbws.projects.v1alpha1.ProjectsService.SetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
-	14, // 19: cbws.projects.v1alpha1.ProjectsService.TestPermissions:output_type -> cbws.iam.policy.v1alpha1.TestPermissionsResponse
-	12, // [12:20] is the sub-list for method output_type
-	4,  // [4:12] is the sub-list for method input_type
+	7,  // 9: cbws.projects.v1alpha1.ProjectsService.MoveProject:input_type -> cbws.projects.v1alpha1.MoveProjectRequest
+	11, // 10: cbws.projects.v1alpha1.ProjectsService.GetPolicy:input_type -> cbws.iam.policy.v1alpha1.GetPolicyRequest
+	12, // 11: cbws.projects.v1alpha1.ProjectsService.SetPolicy:input_type -> cbws.iam.policy.v1alpha1.SetPolicyRequest
+	13, // 12: cbws.projects.v1alpha1.ProjectsService.TestPermissions:input_type -> cbws.iam.policy.v1alpha1.TestPermissionsRequest
+	9,  // 13: cbws.projects.v1alpha1.ProjectsService.CreateProject:output_type -> cbws.projects.v1alpha1.Project
+	2,  // 14: cbws.projects.v1alpha1.ProjectsService.ListProjects:output_type -> cbws.projects.v1alpha1.ListProjectsResponse
+	9,  // 15: cbws.projects.v1alpha1.ProjectsService.GetProject:output_type -> cbws.projects.v1alpha1.Project
+	9,  // 16: cbws.projects.v1alpha1.ProjectsService.UpdateProject:output_type -> cbws.projects.v1alpha1.Project
+	14, // 17: cbws.projects.v1alpha1.ProjectsService.DeleteProject:output_type -> google.longrunning.Operation
+	14, // 18: cbws.projects.v1alpha1.ProjectsService.MoveProject:output_type -> google.longrunning.Operation
+	15, // 19: cbws.projects.v1alpha1.ProjectsService.GetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
+	15, // 20: cbws.projects.v1alpha1.ProjectsService.SetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
+	16, // 21: cbws.projects.v1alpha1.ProjectsService.TestPermissions:output_type -> cbws.iam.policy.v1alpha1.TestPermissionsResponse
+	13, // [13:22] is the sub-list for method output_type
+	4,  // [4:13] is the sub-list for method input_type
 	4,  // [4:4] is the sub-list for extension type_name
 	4,  // [4:4] is the sub-list for extension extendee
 	0,  // [0:4] is the sub-list for field type_name
@@ -511,7 +649,7 @@ func file_cbws_projects_v1alpha1_projects_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cbws_projects_v1alpha1_projects_proto_rawDesc), len(file_cbws_projects_v1alpha1_projects_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   7,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

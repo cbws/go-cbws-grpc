@@ -7,9 +7,15 @@
 package v1alpha1
 
 import (
+	longrunningpb "cloud.google.com/go/longrunning/autogen/longrunningpb"
+	_ "go.cbws.cloud/api/iam/options/v1alpha1"
+	v1alpha1 "go.cbws.cloud/api/iam/policy/v1alpha1"
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	fieldmaskpb "google.golang.org/protobuf/types/known/fieldmaskpb"
 	reflect "reflect"
+	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -20,20 +26,604 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// The folder create request.
+type CreateFolderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The folder to create. `parent` and `display_name` are read.
+	Folder        *Folder `protobuf:"bytes,1,opt,name=folder,proto3" json:"folder,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *CreateFolderRequest) Reset() {
+	*x = CreateFolderRequest{}
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *CreateFolderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*CreateFolderRequest) ProtoMessage() {}
+
+func (x *CreateFolderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use CreateFolderRequest.ProtoReflect.Descriptor instead.
+func (*CreateFolderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *CreateFolderRequest) GetFolder() *Folder {
+	if x != nil {
+		return x.Folder
+	}
+	return nil
+}
+
+// The folder list request.
+type ListFoldersRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The organization or folder to list the folders of, in the
+	// form `organizations/{organization}` or `folders/{folder}`.
+	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
+	// Optional. The maximum number of folders to return. The default is 10.
+	PageSize int32 `protobuf:"varint,2,opt,name=page_size,json=pageSize,proto3" json:"page_size,omitempty"`
+	// Optional. The
+	// [next_page_token][cbws.projects.v1alpha1.ListFoldersResponse.next_page_token]
+	// of a previous response, to get the next page.
+	PageToken     string `protobuf:"bytes,3,opt,name=page_token,json=pageToken,proto3" json:"page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFoldersRequest) Reset() {
+	*x = ListFoldersRequest{}
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFoldersRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFoldersRequest) ProtoMessage() {}
+
+func (x *ListFoldersRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFoldersRequest.ProtoReflect.Descriptor instead.
+func (*ListFoldersRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *ListFoldersRequest) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *ListFoldersRequest) GetPageSize() int32 {
+	if x != nil {
+		return x.PageSize
+	}
+	return 0
+}
+
+func (x *ListFoldersRequest) GetPageToken() string {
+	if x != nil {
+		return x.PageToken
+	}
+	return ""
+}
+
+// The folder list response.
+type ListFoldersResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The folders, ordered by display name.
+	Folders []*Folder `protobuf:"bytes,1,rep,name=folders,proto3" json:"folders,omitempty"`
+	// The token to get the next page with, by setting it as
+	// [page_token][cbws.projects.v1alpha1.ListFoldersRequest.page_token].
+	// Empty on the last page.
+	NextPageToken string `protobuf:"bytes,2,opt,name=next_page_token,json=nextPageToken,proto3" json:"next_page_token,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ListFoldersResponse) Reset() {
+	*x = ListFoldersResponse{}
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ListFoldersResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ListFoldersResponse) ProtoMessage() {}
+
+func (x *ListFoldersResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ListFoldersResponse.ProtoReflect.Descriptor instead.
+func (*ListFoldersResponse) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *ListFoldersResponse) GetFolders() []*Folder {
+	if x != nil {
+		return x.Folders
+	}
+	return nil
+}
+
+func (x *ListFoldersResponse) GetNextPageToken() string {
+	if x != nil {
+		return x.NextPageToken
+	}
+	return ""
+}
+
+// The folder get request.
+type GetFolderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the folder, such as `folders/{folder}`.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetFolderRequest) Reset() {
+	*x = GetFolderRequest{}
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetFolderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetFolderRequest) ProtoMessage() {}
+
+func (x *GetFolderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetFolderRequest.ProtoReflect.Descriptor instead.
+func (*GetFolderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *GetFolderRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// The folder update request.
+type UpdateFolderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The folder to update. Its `name` says which folder.
+	Folder *Folder `protobuf:"bytes,1,opt,name=folder,proto3" json:"folder,omitempty"`
+	// Required. The fields to update. The only accepted path is
+	// `display_name`. Any other path fails with INVALID_ARGUMENT.
+	UpdateMask    *fieldmaskpb.FieldMask `protobuf:"bytes,2,opt,name=update_mask,json=updateMask,proto3" json:"update_mask,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateFolderRequest) Reset() {
+	*x = UpdateFolderRequest{}
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateFolderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateFolderRequest) ProtoMessage() {}
+
+func (x *UpdateFolderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateFolderRequest.ProtoReflect.Descriptor instead.
+func (*UpdateFolderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *UpdateFolderRequest) GetFolder() *Folder {
+	if x != nil {
+		return x.Folder
+	}
+	return nil
+}
+
+func (x *UpdateFolderRequest) GetUpdateMask() *fieldmaskpb.FieldMask {
+	if x != nil {
+		return x.UpdateMask
+	}
+	return nil
+}
+
+// The folder move request.
+type MoveFolderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the folder to move, such as
+	// `folders/{folder}`.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Required. The new parent, in the form `organizations/{organization}` or
+	// `folders/{folder}`. It must be in the same organization.
+	DestinationParent string `protobuf:"bytes,2,opt,name=destination_parent,json=destinationParent,proto3" json:"destination_parent,omitempty"`
+	// Optional. The folder's `etag`. When set, the move fails with ABORTED if
+	// the folder changed since it was read.
+	Etag          string `protobuf:"bytes,3,opt,name=etag,proto3" json:"etag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MoveFolderRequest) Reset() {
+	*x = MoveFolderRequest{}
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveFolderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveFolderRequest) ProtoMessage() {}
+
+func (x *MoveFolderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveFolderRequest.ProtoReflect.Descriptor instead.
+func (*MoveFolderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *MoveFolderRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *MoveFolderRequest) GetDestinationParent() string {
+	if x != nil {
+		return x.DestinationParent
+	}
+	return ""
+}
+
+func (x *MoveFolderRequest) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
+// The metadata of a folder move operation.
+type MoveFolderMetadata struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The parent the folder was moved from.
+	SourceParent string `protobuf:"bytes,1,opt,name=source_parent,json=sourceParent,proto3" json:"source_parent,omitempty"`
+	// The parent the folder was moved to.
+	DestinationParent string `protobuf:"bytes,2,opt,name=destination_parent,json=destinationParent,proto3" json:"destination_parent,omitempty"`
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *MoveFolderMetadata) Reset() {
+	*x = MoveFolderMetadata{}
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MoveFolderMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MoveFolderMetadata) ProtoMessage() {}
+
+func (x *MoveFolderMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MoveFolderMetadata.ProtoReflect.Descriptor instead.
+func (*MoveFolderMetadata) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *MoveFolderMetadata) GetSourceParent() string {
+	if x != nil {
+		return x.SourceParent
+	}
+	return ""
+}
+
+func (x *MoveFolderMetadata) GetDestinationParent() string {
+	if x != nil {
+		return x.DestinationParent
+	}
+	return ""
+}
+
+// The folder delete request.
+type DeleteFolderRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the folder, such as `folders/{folder}`.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Optional. The folder's `etag`. When set, the delete fails with ABORTED
+	// if the folder changed since it was read.
+	Etag          string `protobuf:"bytes,2,opt,name=etag,proto3" json:"etag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteFolderRequest) Reset() {
+	*x = DeleteFolderRequest{}
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteFolderRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteFolderRequest) ProtoMessage() {}
+
+func (x *DeleteFolderRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteFolderRequest.ProtoReflect.Descriptor instead.
+func (*DeleteFolderRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *DeleteFolderRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DeleteFolderRequest) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
+// The metadata of a folder delete operation. It has no fields.
+type DeleteFolderMetadata struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteFolderMetadata) Reset() {
+	*x = DeleteFolderMetadata{}
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteFolderMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteFolderMetadata) ProtoMessage() {}
+
+func (x *DeleteFolderMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folders_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteFolderMetadata.ProtoReflect.Descriptor instead.
+func (*DeleteFolderMetadata) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP(), []int{8}
+}
+
 var File_cbws_projects_v1alpha1_folders_proto protoreflect.FileDescriptor
 
 const file_cbws_projects_v1alpha1_folders_proto_rawDesc = "" +
 	"\n" +
-	"$cbws/projects/v1alpha1/folders.proto\x12\x16cbws.projects.v1alpha1B\xc9\x01\n" +
+	"$cbws/projects/v1alpha1/folders.proto\x12\x16cbws.projects.v1alpha1\x1a'cbws/iam/options/v1alpha1/options.proto\x1a%cbws/iam/policy/v1alpha1/policy.proto\x1a/cbws/iam/policy/v1alpha1/request_response.proto\x1a#cbws/projects/v1alpha1/folder.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a#google/longrunning/operations.proto\x1a google/protobuf/field_mask.proto\"S\n" +
+	"\x13CreateFolderRequest\x12<\n" +
+	"\x06folder\x18\x01 \x01(\v2\x1e.cbws.projects.v1alpha1.FolderB\x04\xe2A\x01\x02R\x06folder\"z\n" +
+	"\x12ListFoldersRequest\x12\x1c\n" +
+	"\x06parent\x18\x01 \x01(\tB\x04\xe2A\x01\x02R\x06parent\x12!\n" +
+	"\tpage_size\x18\x02 \x01(\x05B\x04\xe2A\x01\x01R\bpageSize\x12#\n" +
+	"\n" +
+	"page_token\x18\x03 \x01(\tB\x04\xe2A\x01\x01R\tpageToken\"w\n" +
+	"\x13ListFoldersResponse\x128\n" +
+	"\afolders\x18\x01 \x03(\v2\x1e.cbws.projects.v1alpha1.FolderR\afolders\x12&\n" +
+	"\x0fnext_page_token\x18\x02 \x01(\tR\rnextPageToken\"I\n" +
+	"\x10GetFolderRequest\x125\n" +
+	"\x04name\x18\x01 \x01(\tB!\xe2A\x01\x02\xfaA\x1a\n" +
+	"\x18projects.cbws.xyz/FolderR\x04name\"\x96\x01\n" +
+	"\x13UpdateFolderRequest\x12<\n" +
+	"\x06folder\x18\x01 \x01(\v2\x1e.cbws.projects.v1alpha1.FolderB\x04\xe2A\x01\x02R\x06folder\x12A\n" +
+	"\vupdate_mask\x18\x02 \x01(\v2\x1a.google.protobuf.FieldMaskB\x04\xe2A\x01\x02R\n" +
+	"updateMask\"\x99\x01\n" +
+	"\x11MoveFolderRequest\x125\n" +
+	"\x04name\x18\x01 \x01(\tB!\xe2A\x01\x02\xfaA\x1a\n" +
+	"\x18projects.cbws.xyz/FolderR\x04name\x123\n" +
+	"\x12destination_parent\x18\x02 \x01(\tB\x04\xe2A\x01\x02R\x11destinationParent\x12\x18\n" +
+	"\x04etag\x18\x03 \x01(\tB\x04\xe2A\x01\x01R\x04etag\"h\n" +
+	"\x12MoveFolderMetadata\x12#\n" +
+	"\rsource_parent\x18\x01 \x01(\tR\fsourceParent\x12-\n" +
+	"\x12destination_parent\x18\x02 \x01(\tR\x11destinationParent\"f\n" +
+	"\x13DeleteFolderRequest\x125\n" +
+	"\x04name\x18\x01 \x01(\tB!\xe2A\x01\x02\xfaA\x1a\n" +
+	"\x18projects.cbws.xyz/FolderR\x04name\x12\x18\n" +
+	"\x04etag\x18\x02 \x01(\tB\x04\xe2A\x01\x01R\x04etag\"\x16\n" +
+	"\x14DeleteFolderMetadata2\xe8\r\n" +
+	"\x0eFoldersService\x12\x9b\x01\n" +
+	"\fCreateFolder\x12+.cbws.projects.v1alpha1.CreateFolderRequest\x1a\x1e.cbws.projects.v1alpha1.Folder\">\xdaA\x06folder\x82\xb3\x1b\x06Folder\x8a\xb3\x1b\x06create\x82\xd3\xe4\x93\x02\x1b:\x06folder\"\x11/v1alpha1/folders\x12\x9c\x01\n" +
+	"\vListFolders\x12*.cbws.projects.v1alpha1.ListFoldersRequest\x1a+.cbws.projects.v1alpha1.ListFoldersResponse\"4\xdaA\x06parent\x82\xb3\x1b\x06Folder\x8a\xb3\x1b\x04list\x82\xd3\xe4\x93\x02\x13\x12\x11/v1alpha1/folders\x12\x91\x01\n" +
+	"\tGetFolder\x12(.cbws.projects.v1alpha1.GetFolderRequest\x1a\x1e.cbws.projects.v1alpha1.Folder\":\xdaA\x04name\x82\xb3\x1b\x06Folder\x8a\xb3\x1b\x03get\x82\xd3\xe4\x93\x02\x1c\x12\x1a/v1alpha1/{name=folders/*}\x12\xb7\x01\n" +
+	"\fUpdateFolder\x12+.cbws.projects.v1alpha1.UpdateFolderRequest\x1a\x1e.cbws.projects.v1alpha1.Folder\"Z\xdaA\x12folder,update_mask\x82\xb3\x1b\x06Folder\x8a\xb3\x1b\x06update\x82\xd3\xe4\x93\x02+:\x06folder2!/v1alpha1/{folder.name=folders/*}\x12\xfc\x01\n" +
+	"\n" +
+	"MoveFolder\x12).cbws.projects.v1alpha1.MoveFolderRequest\x1a\x1d.google.longrunning.Operation\"\xa3\x01\xcaAJ\n" +
+	"\x1dcbws.projects.v1alpha1.Folder\x12)cbws.projects.v1alpha1.MoveFolderMetadata\xdaA\x17name,destination_parent\x82\xb3\x1b\x06Folder\x8a\xb3\x1b\x04move\x82\xd3\xe4\x93\x02$:\x01*\"\x1f/v1alpha1/{name=folders/*}:move\x12\xe1\x01\n" +
+	"\fDeleteFolder\x12+.cbws.projects.v1alpha1.DeleteFolderRequest\x1a\x1d.google.longrunning.Operation\"\x84\x01\xcaAD\n" +
+	"\x15google.protobuf.Empty\x12+cbws.projects.v1alpha1.DeleteFolderMetadata\xdaA\x04name\x82\xb3\x1b\x06Folder\x8a\xb3\x1b\x06delete\x82\xd3\xe4\x93\x02\x1c*\x1a/v1alpha1/{name=folders/*}\x12\xb0\x01\n" +
+	"\tGetPolicy\x12*.cbws.iam.policy.v1alpha1.GetPolicyRequest\x1a .cbws.iam.policy.v1alpha1.Policy\"U\xdaA\bresource\x82\xb3\x1b\x06Folder\x8a\xb3\x1b\fgetIAMPolicy\x82\xd3\xe4\x93\x02*\"(/v1alpha1/{resource=folders/*}:getPolicy\x12\xba\x01\n" +
+	"\tSetPolicy\x12*.cbws.iam.policy.v1alpha1.SetPolicyRequest\x1a .cbws.iam.policy.v1alpha1.Policy\"_\xdaA\x0fresource,policy\x82\xb3\x1b\x06Folder\x8a\xb3\x1b\fsetIAMPolicy\x82\xd3\xe4\x93\x02-:\x01*\"(/v1alpha1/{resource=folders/*}:setPolicy\x12\xc8\x01\n" +
+	"\x0fTestPermissions\x120.cbws.iam.policy.v1alpha1.TestPermissionsRequest\x1a1.cbws.iam.policy.v1alpha1.TestPermissionsResponse\"P\xdaA\x14resource,permissions\x82\xd3\xe4\x93\x023:\x01*\"./v1alpha1/{resource=folders/*}:testPermissions\x1a-\xcaA\x13projects.cbws.cloud\xfa\xb2\x1b\x13\n" +
+	"\x11projects.cbws.xyzB\xc9\x01\n" +
 	"\x1acom.cbws.projects.v1alpha1B\fFoldersProtoP\x01Z#go.cbws.cloud/api/projects/v1alpha1\xa2\x02\x03CPX\xaa\x02\x16Cbws.Projects.V1alpha1\xca\x02\x16Cbws\\Projects\\V1alpha1\xe2\x02\"Cbws\\Projects\\V1alpha1\\GPBMetadata\xea\x02\x18Cbws::Projects::V1alpha1b\x06proto3"
 
-var file_cbws_projects_v1alpha1_folders_proto_goTypes = []any{}
+var (
+	file_cbws_projects_v1alpha1_folders_proto_rawDescOnce sync.Once
+	file_cbws_projects_v1alpha1_folders_proto_rawDescData []byte
+)
+
+func file_cbws_projects_v1alpha1_folders_proto_rawDescGZIP() []byte {
+	file_cbws_projects_v1alpha1_folders_proto_rawDescOnce.Do(func() {
+		file_cbws_projects_v1alpha1_folders_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_cbws_projects_v1alpha1_folders_proto_rawDesc), len(file_cbws_projects_v1alpha1_folders_proto_rawDesc)))
+	})
+	return file_cbws_projects_v1alpha1_folders_proto_rawDescData
+}
+
+var file_cbws_projects_v1alpha1_folders_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_cbws_projects_v1alpha1_folders_proto_goTypes = []any{
+	(*CreateFolderRequest)(nil),              // 0: cbws.projects.v1alpha1.CreateFolderRequest
+	(*ListFoldersRequest)(nil),               // 1: cbws.projects.v1alpha1.ListFoldersRequest
+	(*ListFoldersResponse)(nil),              // 2: cbws.projects.v1alpha1.ListFoldersResponse
+	(*GetFolderRequest)(nil),                 // 3: cbws.projects.v1alpha1.GetFolderRequest
+	(*UpdateFolderRequest)(nil),              // 4: cbws.projects.v1alpha1.UpdateFolderRequest
+	(*MoveFolderRequest)(nil),                // 5: cbws.projects.v1alpha1.MoveFolderRequest
+	(*MoveFolderMetadata)(nil),               // 6: cbws.projects.v1alpha1.MoveFolderMetadata
+	(*DeleteFolderRequest)(nil),              // 7: cbws.projects.v1alpha1.DeleteFolderRequest
+	(*DeleteFolderMetadata)(nil),             // 8: cbws.projects.v1alpha1.DeleteFolderMetadata
+	(*Folder)(nil),                           // 9: cbws.projects.v1alpha1.Folder
+	(*fieldmaskpb.FieldMask)(nil),            // 10: google.protobuf.FieldMask
+	(*v1alpha1.GetPolicyRequest)(nil),        // 11: cbws.iam.policy.v1alpha1.GetPolicyRequest
+	(*v1alpha1.SetPolicyRequest)(nil),        // 12: cbws.iam.policy.v1alpha1.SetPolicyRequest
+	(*v1alpha1.TestPermissionsRequest)(nil),  // 13: cbws.iam.policy.v1alpha1.TestPermissionsRequest
+	(*longrunningpb.Operation)(nil),          // 14: google.longrunning.Operation
+	(*v1alpha1.Policy)(nil),                  // 15: cbws.iam.policy.v1alpha1.Policy
+	(*v1alpha1.TestPermissionsResponse)(nil), // 16: cbws.iam.policy.v1alpha1.TestPermissionsResponse
+}
 var file_cbws_projects_v1alpha1_folders_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	9,  // 0: cbws.projects.v1alpha1.CreateFolderRequest.folder:type_name -> cbws.projects.v1alpha1.Folder
+	9,  // 1: cbws.projects.v1alpha1.ListFoldersResponse.folders:type_name -> cbws.projects.v1alpha1.Folder
+	9,  // 2: cbws.projects.v1alpha1.UpdateFolderRequest.folder:type_name -> cbws.projects.v1alpha1.Folder
+	10, // 3: cbws.projects.v1alpha1.UpdateFolderRequest.update_mask:type_name -> google.protobuf.FieldMask
+	0,  // 4: cbws.projects.v1alpha1.FoldersService.CreateFolder:input_type -> cbws.projects.v1alpha1.CreateFolderRequest
+	1,  // 5: cbws.projects.v1alpha1.FoldersService.ListFolders:input_type -> cbws.projects.v1alpha1.ListFoldersRequest
+	3,  // 6: cbws.projects.v1alpha1.FoldersService.GetFolder:input_type -> cbws.projects.v1alpha1.GetFolderRequest
+	4,  // 7: cbws.projects.v1alpha1.FoldersService.UpdateFolder:input_type -> cbws.projects.v1alpha1.UpdateFolderRequest
+	5,  // 8: cbws.projects.v1alpha1.FoldersService.MoveFolder:input_type -> cbws.projects.v1alpha1.MoveFolderRequest
+	7,  // 9: cbws.projects.v1alpha1.FoldersService.DeleteFolder:input_type -> cbws.projects.v1alpha1.DeleteFolderRequest
+	11, // 10: cbws.projects.v1alpha1.FoldersService.GetPolicy:input_type -> cbws.iam.policy.v1alpha1.GetPolicyRequest
+	12, // 11: cbws.projects.v1alpha1.FoldersService.SetPolicy:input_type -> cbws.iam.policy.v1alpha1.SetPolicyRequest
+	13, // 12: cbws.projects.v1alpha1.FoldersService.TestPermissions:input_type -> cbws.iam.policy.v1alpha1.TestPermissionsRequest
+	9,  // 13: cbws.projects.v1alpha1.FoldersService.CreateFolder:output_type -> cbws.projects.v1alpha1.Folder
+	2,  // 14: cbws.projects.v1alpha1.FoldersService.ListFolders:output_type -> cbws.projects.v1alpha1.ListFoldersResponse
+	9,  // 15: cbws.projects.v1alpha1.FoldersService.GetFolder:output_type -> cbws.projects.v1alpha1.Folder
+	9,  // 16: cbws.projects.v1alpha1.FoldersService.UpdateFolder:output_type -> cbws.projects.v1alpha1.Folder
+	14, // 17: cbws.projects.v1alpha1.FoldersService.MoveFolder:output_type -> google.longrunning.Operation
+	14, // 18: cbws.projects.v1alpha1.FoldersService.DeleteFolder:output_type -> google.longrunning.Operation
+	15, // 19: cbws.projects.v1alpha1.FoldersService.GetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
+	15, // 20: cbws.projects.v1alpha1.FoldersService.SetPolicy:output_type -> cbws.iam.policy.v1alpha1.Policy
+	16, // 21: cbws.projects.v1alpha1.FoldersService.TestPermissions:output_type -> cbws.iam.policy.v1alpha1.TestPermissionsResponse
+	13, // [13:22] is the sub-list for method output_type
+	4,  // [4:13] is the sub-list for method input_type
+	4,  // [4:4] is the sub-list for extension type_name
+	4,  // [4:4] is the sub-list for extension extendee
+	0,  // [0:4] is the sub-list for field type_name
 }
 
 func init() { file_cbws_projects_v1alpha1_folders_proto_init() }
@@ -41,18 +631,20 @@ func file_cbws_projects_v1alpha1_folders_proto_init() {
 	if File_cbws_projects_v1alpha1_folders_proto != nil {
 		return
 	}
+	file_cbws_projects_v1alpha1_folder_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cbws_projects_v1alpha1_folders_proto_rawDesc), len(file_cbws_projects_v1alpha1_folders_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   0,
+			NumMessages:   9,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_cbws_projects_v1alpha1_folders_proto_goTypes,
 		DependencyIndexes: file_cbws_projects_v1alpha1_folders_proto_depIdxs,
+		MessageInfos:      file_cbws_projects_v1alpha1_folders_proto_msgTypes,
 	}.Build()
 	File_cbws_projects_v1alpha1_folders_proto = out.File
 	file_cbws_projects_v1alpha1_folders_proto_goTypes = nil

@@ -7,9 +7,12 @@
 package v1alpha1
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
+	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -20,20 +23,160 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// A folder: a node between an organization and its projects that groups
+// projects and other folders. An IAM policy on a folder applies to every
+// folder and project inside it, in addition to the policies above it.
+type Folder struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The resource name of the folder, in the form `folders/{folder}`, where
+	// `{folder}` is a UUID the service assigns.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Required. The parent of the folder: an organization, in the form
+	// `organizations/{organization}`, or another folder, in the form
+	// `folders/{folder}`. Change it with
+	// [MoveFolder][cbws.projects.v1alpha1.FoldersService.MoveFolder].
+	Parent string `protobuf:"bytes,2,opt,name=parent,proto3" json:"parent,omitempty"`
+	// Required. A human-readable name for the folder: 1 to 30 letters, digits,
+	// spaces, hyphens and underscores, starting and ending with a letter or
+	// digit. It is unique among the folders that share a parent, ignoring
+	// case.
+	DisplayName string `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	// The organization the folder is in, whatever its depth, in the form
+	// `organizations/{organization}`.
+	Organization string `protobuf:"bytes,4,opt,name=organization,proto3" json:"organization,omitempty"`
+	// When the folder was created.
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// When the folder was last changed.
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// A checksum of the folder, for optimistic concurrency control on updates
+	// and moves.
+	Etag          string `protobuf:"bytes,7,opt,name=etag,proto3" json:"etag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Folder) Reset() {
+	*x = Folder{}
+	mi := &file_cbws_projects_v1alpha1_folder_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Folder) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Folder) ProtoMessage() {}
+
+func (x *Folder) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_projects_v1alpha1_folder_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Folder.ProtoReflect.Descriptor instead.
+func (*Folder) Descriptor() ([]byte, []int) {
+	return file_cbws_projects_v1alpha1_folder_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *Folder) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Folder) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *Folder) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *Folder) GetOrganization() string {
+	if x != nil {
+		return x.Organization
+	}
+	return ""
+}
+
+func (x *Folder) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *Folder) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *Folder) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
 var File_cbws_projects_v1alpha1_folder_proto protoreflect.FileDescriptor
 
 const file_cbws_projects_v1alpha1_folder_proto_rawDesc = "" +
 	"\n" +
-	"#cbws/projects/v1alpha1/folder.proto\x12\x16cbws.projects.v1alpha1B\xc8\x01\n" +
+	"#cbws/projects/v1alpha1/folder.proto\x12\x16cbws.projects.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xdf\x02\n" +
+	"\x06Folder\x12\x18\n" +
+	"\x04name\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x04name\x12\x1d\n" +
+	"\x06parent\x18\x02 \x01(\tB\x05\xe2A\x02\x02\x05R\x06parent\x12'\n" +
+	"\fdisplay_name\x18\x03 \x01(\tB\x04\xe2A\x01\x02R\vdisplayName\x12(\n" +
+	"\forganization\x18\x04 \x01(\tB\x04\xe2A\x01\x03R\forganization\x12A\n" +
+	"\vcreate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"createTime\x12A\n" +
+	"\vupdate_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"updateTime\x12\x12\n" +
+	"\x04etag\x18\a \x01(\tR\x04etag:/\xeaA,\n" +
+	"\x18projects.cbws.xyz/Folder\x12\x10folders/{folder}B\xc8\x01\n" +
 	"\x1acom.cbws.projects.v1alpha1B\vFolderProtoP\x01Z#go.cbws.cloud/api/projects/v1alpha1\xa2\x02\x03CPX\xaa\x02\x16Cbws.Projects.V1alpha1\xca\x02\x16Cbws\\Projects\\V1alpha1\xe2\x02\"Cbws\\Projects\\V1alpha1\\GPBMetadata\xea\x02\x18Cbws::Projects::V1alpha1b\x06proto3"
 
-var file_cbws_projects_v1alpha1_folder_proto_goTypes = []any{}
+var (
+	file_cbws_projects_v1alpha1_folder_proto_rawDescOnce sync.Once
+	file_cbws_projects_v1alpha1_folder_proto_rawDescData []byte
+)
+
+func file_cbws_projects_v1alpha1_folder_proto_rawDescGZIP() []byte {
+	file_cbws_projects_v1alpha1_folder_proto_rawDescOnce.Do(func() {
+		file_cbws_projects_v1alpha1_folder_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_cbws_projects_v1alpha1_folder_proto_rawDesc), len(file_cbws_projects_v1alpha1_folder_proto_rawDesc)))
+	})
+	return file_cbws_projects_v1alpha1_folder_proto_rawDescData
+}
+
+var file_cbws_projects_v1alpha1_folder_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_cbws_projects_v1alpha1_folder_proto_goTypes = []any{
+	(*Folder)(nil),                // 0: cbws.projects.v1alpha1.Folder
+	(*timestamppb.Timestamp)(nil), // 1: google.protobuf.Timestamp
+}
 var file_cbws_projects_v1alpha1_folder_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: cbws.projects.v1alpha1.Folder.create_time:type_name -> google.protobuf.Timestamp
+	1, // 1: cbws.projects.v1alpha1.Folder.update_time:type_name -> google.protobuf.Timestamp
+	2, // [2:2] is the sub-list for method output_type
+	2, // [2:2] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_cbws_projects_v1alpha1_folder_proto_init() }
@@ -47,12 +190,13 @@ func file_cbws_projects_v1alpha1_folder_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cbws_projects_v1alpha1_folder_proto_rawDesc), len(file_cbws_projects_v1alpha1_folder_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   0,
+			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_cbws_projects_v1alpha1_folder_proto_goTypes,
 		DependencyIndexes: file_cbws_projects_v1alpha1_folder_proto_depIdxs,
+		MessageInfos:      file_cbws_projects_v1alpha1_folder_proto_msgTypes,
 	}.Build()
 	File_cbws_projects_v1alpha1_folder_proto = out.File
 	file_cbws_projects_v1alpha1_folder_proto_goTypes = nil

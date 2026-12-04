@@ -26,6 +26,7 @@ const (
 	ProjectsService_GetProject_FullMethodName      = "/cbws.projects.v1alpha1.ProjectsService/GetProject"
 	ProjectsService_UpdateProject_FullMethodName   = "/cbws.projects.v1alpha1.ProjectsService/UpdateProject"
 	ProjectsService_DeleteProject_FullMethodName   = "/cbws.projects.v1alpha1.ProjectsService/DeleteProject"
+	ProjectsService_MoveProject_FullMethodName     = "/cbws.projects.v1alpha1.ProjectsService/MoveProject"
 	ProjectsService_GetPolicy_FullMethodName       = "/cbws.projects.v1alpha1.ProjectsService/GetPolicy"
 	ProjectsService_SetPolicy_FullMethodName       = "/cbws.projects.v1alpha1.ProjectsService/SetPolicy"
 	ProjectsService_TestPermissions_FullMethodName = "/cbws.projects.v1alpha1.ProjectsService/TestPermissions"
@@ -37,8 +38,9 @@ const (
 //
 // Manages projects and their IAM policies.
 type ProjectsServiceClient interface {
-	// Creates a project in an organization and returns it. Requires
-	// `projects.cbws.xyz/Project/create` on the organization.
+	// Creates a project in an organization, directly or in one of its
+	// folders, and returns it. Requires `projects.cbws.xyz/Project/create` on
+	// the parent, so a grant on a folder is enough to create a project in it.
 	//
 	// The new project's IAM policy has two bindings: the caller gets the
 	// `roles/owner` role, and a CBWS support principal gets the
@@ -47,7 +49,7 @@ type ProjectsServiceClient interface {
 	// [GetPolicy][cbws.projects.v1alpha1.ProjectsService.GetPolicy].
 	CreateProject(ctx context.Context, in *CreateProjectRequest, opts ...grpc.CallOption) (*Project, error)
 	// Lists the projects the caller has `projects.cbws.xyz/Project/get` on,
-	// either on the project itself or on its organization.
+	// on the project itself, on its organization, or on a folder above it.
 	ListProjects(ctx context.Context, in *ListProjectsRequest, opts ...grpc.CallOption) (*ListProjectsResponse, error)
 	// Gets a project. Requires `projects.cbws.xyz/Project/get` on the
 	// project.
@@ -64,6 +66,13 @@ type ProjectsServiceClient interface {
 	//
 	// The returned operation is already done, and its response is empty.
 	DeleteProject(ctx context.Context, in *DeleteProjectRequest, opts ...grpc.CallOption) (*longrunningpb.Operation, error)
+	// Moves a project below another folder, or directly below its
+	// organization. The project stays in the same organization.
+	//
+	// Requires `projects.cbws.xyz/Project/move` on the project and
+	// `projects.cbws.xyz/Project/create` on the destination. Moving a project
+	// changes the policies it inherits, which is why both ends are checked.
+	MoveProject(ctx context.Context, in *MoveProjectRequest, opts ...grpc.CallOption) (*longrunningpb.Operation, error)
 	// Gets the IAM policy of a project. Requires
 	// `projects.cbws.xyz/Project/getIAMPolicy` on the project. The `resource`
 	// is the project's resource name, such as `projects/my-project`.
@@ -142,6 +151,16 @@ func (c *projectsServiceClient) DeleteProject(ctx context.Context, in *DeletePro
 	return out, nil
 }
 
+func (c *projectsServiceClient) MoveProject(ctx context.Context, in *MoveProjectRequest, opts ...grpc.CallOption) (*longrunningpb.Operation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(longrunningpb.Operation)
+	err := c.cc.Invoke(ctx, ProjectsService_MoveProject_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *projectsServiceClient) GetPolicy(ctx context.Context, in *v1alpha1.GetPolicyRequest, opts ...grpc.CallOption) (*v1alpha1.Policy, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(v1alpha1.Policy)
@@ -178,8 +197,9 @@ func (c *projectsServiceClient) TestPermissions(ctx context.Context, in *v1alpha
 //
 // Manages projects and their IAM policies.
 type ProjectsServiceServer interface {
-	// Creates a project in an organization and returns it. Requires
-	// `projects.cbws.xyz/Project/create` on the organization.
+	// Creates a project in an organization, directly or in one of its
+	// folders, and returns it. Requires `projects.cbws.xyz/Project/create` on
+	// the parent, so a grant on a folder is enough to create a project in it.
 	//
 	// The new project's IAM policy has two bindings: the caller gets the
 	// `roles/owner` role, and a CBWS support principal gets the
@@ -188,7 +208,7 @@ type ProjectsServiceServer interface {
 	// [GetPolicy][cbws.projects.v1alpha1.ProjectsService.GetPolicy].
 	CreateProject(context.Context, *CreateProjectRequest) (*Project, error)
 	// Lists the projects the caller has `projects.cbws.xyz/Project/get` on,
-	// either on the project itself or on its organization.
+	// on the project itself, on its organization, or on a folder above it.
 	ListProjects(context.Context, *ListProjectsRequest) (*ListProjectsResponse, error)
 	// Gets a project. Requires `projects.cbws.xyz/Project/get` on the
 	// project.
@@ -205,6 +225,13 @@ type ProjectsServiceServer interface {
 	//
 	// The returned operation is already done, and its response is empty.
 	DeleteProject(context.Context, *DeleteProjectRequest) (*longrunningpb.Operation, error)
+	// Moves a project below another folder, or directly below its
+	// organization. The project stays in the same organization.
+	//
+	// Requires `projects.cbws.xyz/Project/move` on the project and
+	// `projects.cbws.xyz/Project/create` on the destination. Moving a project
+	// changes the policies it inherits, which is why both ends are checked.
+	MoveProject(context.Context, *MoveProjectRequest) (*longrunningpb.Operation, error)
 	// Gets the IAM policy of a project. Requires
 	// `projects.cbws.xyz/Project/getIAMPolicy` on the project. The `resource`
 	// is the project's resource name, such as `projects/my-project`.
@@ -247,6 +274,9 @@ func (UnimplementedProjectsServiceServer) UpdateProject(context.Context, *Update
 }
 func (UnimplementedProjectsServiceServer) DeleteProject(context.Context, *DeleteProjectRequest) (*longrunningpb.Operation, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteProject not implemented")
+}
+func (UnimplementedProjectsServiceServer) MoveProject(context.Context, *MoveProjectRequest) (*longrunningpb.Operation, error) {
+	return nil, status.Error(codes.Unimplemented, "method MoveProject not implemented")
 }
 func (UnimplementedProjectsServiceServer) GetPolicy(context.Context, *v1alpha1.GetPolicyRequest) (*v1alpha1.Policy, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetPolicy not implemented")
@@ -368,6 +398,24 @@ func _ProjectsService_DeleteProject_Handler(srv interface{}, ctx context.Context
 	return interceptor(ctx, in, info, handler)
 }
 
+func _ProjectsService_MoveProject_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MoveProjectRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ProjectsServiceServer).MoveProject(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ProjectsService_MoveProject_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ProjectsServiceServer).MoveProject(ctx, req.(*MoveProjectRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _ProjectsService_GetPolicy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(v1alpha1.GetPolicyRequest)
 	if err := dec(in); err != nil {
@@ -448,6 +496,10 @@ var ProjectsService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteProject",
 			Handler:    _ProjectsService_DeleteProject_Handler,
+		},
+		{
+			MethodName: "MoveProject",
+			Handler:    _ProjectsService_MoveProject_Handler,
 		},
 		{
 			MethodName: "GetPolicy",
