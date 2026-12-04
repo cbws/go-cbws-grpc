@@ -7,9 +7,14 @@
 package v1alpha1
 
 import (
+	longrunningpb "cloud.google.com/go/longrunning/autogen/longrunningpb"
+	_ "go.cbws.cloud/api/iam/options/v1alpha1"
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
+	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -20,20 +25,458 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// The billing info get request.
+type GetBillingInfoRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the billing info, in the form
+	// organizations/{organization}/billingInfo, folders/{folder}/billingInfo, or
+	// projects/{project}/billingInfo.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetBillingInfoRequest) Reset() {
+	*x = GetBillingInfoRequest{}
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetBillingInfoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetBillingInfoRequest) ProtoMessage() {}
+
+func (x *GetBillingInfoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetBillingInfoRequest.ProtoReflect.Descriptor instead.
+func (*GetBillingInfoRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *GetBillingInfoRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// The billing info update request.
+type UpdateBillingInfoRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The billing info to set, named by its `name`. When its `etag` is set and the
+	// billing info has changed since, the request is refused with ABORTED. Only `billing_account`
+	// is read; `name` identifies which resource is being set and is not itself changed.
+	BillingInfo   *BillingInfo `protobuf:"bytes,1,opt,name=billing_info,json=billingInfo,proto3" json:"billing_info,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateBillingInfoRequest) Reset() {
+	*x = UpdateBillingInfoRequest{}
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[1]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateBillingInfoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateBillingInfoRequest) ProtoMessage() {}
+
+func (x *UpdateBillingInfoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[1]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateBillingInfoRequest.ProtoReflect.Descriptor instead.
+func (*UpdateBillingInfoRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescGZIP(), []int{1}
+}
+
+func (x *UpdateBillingInfoRequest) GetBillingInfo() *BillingInfo {
+	if x != nil {
+		return x.BillingInfo
+	}
+	return nil
+}
+
+// The metadata of an update billing info operation.
+type UpdateBillingInfoMetadata struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// When the operation was created. Unset where the time is not known.
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// When the operation finished, successfully or not. Unset while it runs.
+	EndTime       *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateBillingInfoMetadata) Reset() {
+	*x = UpdateBillingInfoMetadata{}
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateBillingInfoMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateBillingInfoMetadata) ProtoMessage() {}
+
+func (x *UpdateBillingInfoMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateBillingInfoMetadata.ProtoReflect.Descriptor instead.
+func (*UpdateBillingInfoMetadata) Descriptor() ([]byte, []int) {
+	return file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *UpdateBillingInfoMetadata) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *UpdateBillingInfoMetadata) GetEndTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EndTime
+	}
+	return nil
+}
+
+// The billing info delete request.
+type DeleteBillingInfoRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the billing info, in the form folders/{folder}/billingInfo or
+	// projects/{project}/billingInfo.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// Optional. The billing info's `etag` as last read. When set and it has changed since, the
+	// request is refused with ABORTED.
+	Etag          string `protobuf:"bytes,2,opt,name=etag,proto3" json:"etag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteBillingInfoRequest) Reset() {
+	*x = DeleteBillingInfoRequest{}
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteBillingInfoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteBillingInfoRequest) ProtoMessage() {}
+
+func (x *DeleteBillingInfoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteBillingInfoRequest.ProtoReflect.Descriptor instead.
+func (*DeleteBillingInfoRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *DeleteBillingInfoRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *DeleteBillingInfoRequest) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
+// The metadata of a delete billing info operation.
+type DeleteBillingInfoMetadata struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// When the operation was created. Unset where the time is not known.
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,1,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// When the operation finished, successfully or not. Unset while it runs.
+	EndTime       *timestamppb.Timestamp `protobuf:"bytes,2,opt,name=end_time,json=endTime,proto3" json:"end_time,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteBillingInfoMetadata) Reset() {
+	*x = DeleteBillingInfoMetadata{}
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteBillingInfoMetadata) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteBillingInfoMetadata) ProtoMessage() {}
+
+func (x *DeleteBillingInfoMetadata) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteBillingInfoMetadata.ProtoReflect.Descriptor instead.
+func (*DeleteBillingInfoMetadata) Descriptor() ([]byte, []int) {
+	return file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *DeleteBillingInfoMetadata) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *DeleteBillingInfoMetadata) GetEndTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.EndTime
+	}
+	return nil
+}
+
+// The billing info resolve request.
+type ResolveBillingInfoRequest struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// Required. The resource name of the project to resolve billing info for, such as
+	// `projects/my-project`.
+	Name          string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolveBillingInfoRequest) Reset() {
+	*x = ResolveBillingInfoRequest{}
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveBillingInfoRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveBillingInfoRequest) ProtoMessage() {}
+
+func (x *ResolveBillingInfoRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveBillingInfoRequest.ProtoReflect.Descriptor instead.
+func (*ResolveBillingInfoRequest) Descriptor() ([]byte, []int) {
+	return file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *ResolveBillingInfoRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+// The billing info resolve response.
+type ResolveBillingInfoResponse struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The billing account the project is actually billed against, in the form
+	// organizations/{organization}/billingAccounts/{billing_account}.
+	BillingAccount string `protobuf:"bytes,1,opt,name=billing_account,json=billingAccount,proto3" json:"billing_account,omitempty"`
+	// The resource the billing account above is explicitly set on: the project itself, one of its
+	// ancestor folders, or its organization. One of
+	// organizations/{organization}/billingInfo, folders/{folder}/billingInfo, or
+	// projects/{project}/billingInfo.
+	Source        string `protobuf:"bytes,2,opt,name=source,proto3" json:"source,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ResolveBillingInfoResponse) Reset() {
+	*x = ResolveBillingInfoResponse{}
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ResolveBillingInfoResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ResolveBillingInfoResponse) ProtoMessage() {}
+
+func (x *ResolveBillingInfoResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ResolveBillingInfoResponse.ProtoReflect.Descriptor instead.
+func (*ResolveBillingInfoResponse) Descriptor() ([]byte, []int) {
+	return file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *ResolveBillingInfoResponse) GetBillingAccount() string {
+	if x != nil {
+		return x.BillingAccount
+	}
+	return ""
+}
+
+func (x *ResolveBillingInfoResponse) GetSource() string {
+	if x != nil {
+		return x.Source
+	}
+	return ""
+}
+
 var File_cbws_billing_v1alpha1_billing_info_service_proto protoreflect.FileDescriptor
 
 const file_cbws_billing_v1alpha1_billing_info_service_proto_rawDesc = "" +
 	"\n" +
-	"0cbws/billing/v1alpha1/billing_info_service.proto\x12\x15cbws.billing.v1alpha1B\xce\x01\n" +
+	"0cbws/billing/v1alpha1/billing_info_service.proto\x12\x15cbws.billing.v1alpha1\x1a(cbws/billing/v1alpha1/billing_info.proto\x1a'cbws/iam/options/v1alpha1/options.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a#google/longrunning/operations.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"T\n" +
+	"\x15GetBillingInfoRequest\x12;\n" +
+	"\x04name\x18\x01 \x01(\tB'\xe2A\x01\x02\xfaA \n" +
+	"\x1ebilling.cbws.cloud/BillingInfoR\x04name\"g\n" +
+	"\x18UpdateBillingInfoRequest\x12K\n" +
+	"\fbilling_info\x18\x01 \x01(\v2\".cbws.billing.v1alpha1.BillingInfoB\x04\xe2A\x01\x02R\vbillingInfo\"\x9b\x01\n" +
+	"\x19UpdateBillingInfoMetadata\x12A\n" +
+	"\vcreate_time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"createTime\x12;\n" +
+	"\bend_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\aendTime\"q\n" +
+	"\x18DeleteBillingInfoRequest\x12;\n" +
+	"\x04name\x18\x01 \x01(\tB'\xe2A\x01\x02\xfaA \n" +
+	"\x1ebilling.cbws.cloud/BillingInfoR\x04name\x12\x18\n" +
+	"\x04etag\x18\x02 \x01(\tB\x04\xe2A\x01\x01R\x04etag\"\x9b\x01\n" +
+	"\x19DeleteBillingInfoMetadata\x12A\n" +
+	"\vcreate_time\x18\x01 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"createTime\x12;\n" +
+	"\bend_time\x18\x02 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\aendTime\"S\n" +
+	"\x19ResolveBillingInfoRequest\x126\n" +
+	"\x04name\x18\x01 \x01(\tB\"\xe2A\x01\x02\xfaA\x1b\n" +
+	"\x19projects.cbws.xyz/ProjectR\x04name\"]\n" +
+	"\x1aResolveBillingInfoResponse\x12'\n" +
+	"\x0fbilling_account\x18\x01 \x01(\tR\x0ebillingAccount\x12\x16\n" +
+	"\x06source\x18\x02 \x01(\tR\x06source2\x82\n" +
+	"\n" +
+	"\x12BillingInfoService\x12\x8c\x02\n" +
+	"\x0eGetBillingInfo\x12,.cbws.billing.v1alpha1.GetBillingInfoRequest\x1a\".cbws.billing.v1alpha1.BillingInfo\"\xa7\x01\xdaA\x04name\x82\xb3\x1b\vBillingInfo\x8a\xb3\x1b\x03get\x82\xd3\xe4\x93\x02\x83\x01Z(\x12&/v1alpha1/{name=folders/*/billingInfo}Z)\x12'/v1alpha1/{name=projects/*/billingInfo}\x12,/v1alpha1/{name=organizations/*/billingInfo}\x12\xaa\x03\n" +
+	"\x11UpdateBillingInfo\x12/.cbws.billing.v1alpha1.UpdateBillingInfoRequest\x1a\x1d.google.longrunning.Operation\"\xc4\x02\xcaA>\n" +
+	"\vBillingInfo\x12/cbws.billing.v1alpha1.UpdateBillingInfoMetadata\xdaA\fbilling_info\x82\xb3\x1b\vBillingInfo\x8a\xb3\x1b\x06update\x82\xd3\xe4\x93\x02\xd4\x01:\fbilling_infoZC:\fbilling_info23/v1alpha1/{billing_info.name=folders/*/billingInfo}ZD:\fbilling_info24/v1alpha1/{billing_info.name=projects/*/billingInfo}29/v1alpha1/{billing_info.name=organizations/*/billingInfo}\x12\xaa\x02\n" +
+	"\x11DeleteBillingInfo\x12/.cbws.billing.v1alpha1.DeleteBillingInfoRequest\x1a\x1d.google.longrunning.Operation\"\xc4\x01\xcaAH\n" +
+	"\x15google.protobuf.Empty\x12/cbws.billing.v1alpha1.DeleteBillingInfoMetadata\xdaA\x04name\x82\xb3\x1b\vBillingInfo\x8a\xb3\x1b\x06delete\x82\xd3\xe4\x93\x02SZ)*'/v1alpha1/{name=projects/*/billingInfo}*&/v1alpha1/{name=folders/*/billingInfo}\x12\xd3\x01\n" +
+	"\x12ResolveBillingInfo\x120.cbws.billing.v1alpha1.ResolveBillingInfoRequest\x1a1.cbws.billing.v1alpha1.ResolveBillingInfoResponse\"X\xdaA\x04name\x82\xb3\x1b\vBillingInfo\x8a\xb3\x1b\aresolve\x82\xd3\xe4\x93\x021\x12//v1alpha1/{name=projects/*}/billingInfo:resolve\x1a-\xcaA\x12billing.cbws.cloud\xfa\xb2\x1b\x14\n" +
+	"\x12billing.cbws.cloudB\xce\x01\n" +
 	"\x19com.cbws.billing.v1alpha1B\x17BillingInfoServiceProtoP\x01Z\"go.cbws.cloud/api/billing/v1alpha1\xa2\x02\x03CBX\xaa\x02\x15Cbws.Billing.V1alpha1\xca\x02\x15Cbws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17Cbws::Billing::V1alpha1b\x06proto3"
 
-var file_cbws_billing_v1alpha1_billing_info_service_proto_goTypes = []any{}
+var (
+	file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescOnce sync.Once
+	file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescData []byte
+)
+
+func file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescGZIP() []byte {
+	file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescOnce.Do(func() {
+		file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_cbws_billing_v1alpha1_billing_info_service_proto_rawDesc), len(file_cbws_billing_v1alpha1_billing_info_service_proto_rawDesc)))
+	})
+	return file_cbws_billing_v1alpha1_billing_info_service_proto_rawDescData
+}
+
+var file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
+var file_cbws_billing_v1alpha1_billing_info_service_proto_goTypes = []any{
+	(*GetBillingInfoRequest)(nil),      // 0: cbws.billing.v1alpha1.GetBillingInfoRequest
+	(*UpdateBillingInfoRequest)(nil),   // 1: cbws.billing.v1alpha1.UpdateBillingInfoRequest
+	(*UpdateBillingInfoMetadata)(nil),  // 2: cbws.billing.v1alpha1.UpdateBillingInfoMetadata
+	(*DeleteBillingInfoRequest)(nil),   // 3: cbws.billing.v1alpha1.DeleteBillingInfoRequest
+	(*DeleteBillingInfoMetadata)(nil),  // 4: cbws.billing.v1alpha1.DeleteBillingInfoMetadata
+	(*ResolveBillingInfoRequest)(nil),  // 5: cbws.billing.v1alpha1.ResolveBillingInfoRequest
+	(*ResolveBillingInfoResponse)(nil), // 6: cbws.billing.v1alpha1.ResolveBillingInfoResponse
+	(*BillingInfo)(nil),                // 7: cbws.billing.v1alpha1.BillingInfo
+	(*timestamppb.Timestamp)(nil),      // 8: google.protobuf.Timestamp
+	(*longrunningpb.Operation)(nil),    // 9: google.longrunning.Operation
+}
 var file_cbws_billing_v1alpha1_billing_info_service_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	7, // 0: cbws.billing.v1alpha1.UpdateBillingInfoRequest.billing_info:type_name -> cbws.billing.v1alpha1.BillingInfo
+	8, // 1: cbws.billing.v1alpha1.UpdateBillingInfoMetadata.create_time:type_name -> google.protobuf.Timestamp
+	8, // 2: cbws.billing.v1alpha1.UpdateBillingInfoMetadata.end_time:type_name -> google.protobuf.Timestamp
+	8, // 3: cbws.billing.v1alpha1.DeleteBillingInfoMetadata.create_time:type_name -> google.protobuf.Timestamp
+	8, // 4: cbws.billing.v1alpha1.DeleteBillingInfoMetadata.end_time:type_name -> google.protobuf.Timestamp
+	0, // 5: cbws.billing.v1alpha1.BillingInfoService.GetBillingInfo:input_type -> cbws.billing.v1alpha1.GetBillingInfoRequest
+	1, // 6: cbws.billing.v1alpha1.BillingInfoService.UpdateBillingInfo:input_type -> cbws.billing.v1alpha1.UpdateBillingInfoRequest
+	3, // 7: cbws.billing.v1alpha1.BillingInfoService.DeleteBillingInfo:input_type -> cbws.billing.v1alpha1.DeleteBillingInfoRequest
+	5, // 8: cbws.billing.v1alpha1.BillingInfoService.ResolveBillingInfo:input_type -> cbws.billing.v1alpha1.ResolveBillingInfoRequest
+	7, // 9: cbws.billing.v1alpha1.BillingInfoService.GetBillingInfo:output_type -> cbws.billing.v1alpha1.BillingInfo
+	9, // 10: cbws.billing.v1alpha1.BillingInfoService.UpdateBillingInfo:output_type -> google.longrunning.Operation
+	9, // 11: cbws.billing.v1alpha1.BillingInfoService.DeleteBillingInfo:output_type -> google.longrunning.Operation
+	6, // 12: cbws.billing.v1alpha1.BillingInfoService.ResolveBillingInfo:output_type -> cbws.billing.v1alpha1.ResolveBillingInfoResponse
+	9, // [9:13] is the sub-list for method output_type
+	5, // [5:9] is the sub-list for method input_type
+	5, // [5:5] is the sub-list for extension type_name
+	5, // [5:5] is the sub-list for extension extendee
+	0, // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_cbws_billing_v1alpha1_billing_info_service_proto_init() }
@@ -41,18 +484,20 @@ func file_cbws_billing_v1alpha1_billing_info_service_proto_init() {
 	if File_cbws_billing_v1alpha1_billing_info_service_proto != nil {
 		return
 	}
+	file_cbws_billing_v1alpha1_billing_info_proto_init()
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cbws_billing_v1alpha1_billing_info_service_proto_rawDesc), len(file_cbws_billing_v1alpha1_billing_info_service_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   0,
+			NumMessages:   7,
 			NumExtensions: 0,
-			NumServices:   0,
+			NumServices:   1,
 		},
 		GoTypes:           file_cbws_billing_v1alpha1_billing_info_service_proto_goTypes,
 		DependencyIndexes: file_cbws_billing_v1alpha1_billing_info_service_proto_depIdxs,
+		MessageInfos:      file_cbws_billing_v1alpha1_billing_info_service_proto_msgTypes,
 	}.Build()
 	File_cbws_billing_v1alpha1_billing_info_service_proto = out.File
 	file_cbws_billing_v1alpha1_billing_info_service_proto_goTypes = nil

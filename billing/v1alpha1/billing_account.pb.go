@@ -7,9 +7,12 @@
 package v1alpha1
 
 import (
+	_ "google.golang.org/genproto/googleapis/api/annotations"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
+	sync "sync"
 	unsafe "unsafe"
 )
 
@@ -20,20 +23,154 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// A billing account: the commercial unit usage is rated against. It pays for the organization it
+// belongs to, and for the folders and projects in it whose billing info names it.
+type BillingAccount struct {
+	state protoimpl.MessageState `protogen:"open.v1"`
+	// The resource name of the billing account, in the form
+	// organizations/{organization}/billingAccounts/{billing_account}, where {billing_account} is a
+	// UUID the service assigns.
+	Name string `protobuf:"bytes,1,opt,name=name,proto3" json:"name,omitempty"`
+	// The organization the billing account belongs to, in the form organizations/{organization}.
+	Parent string `protobuf:"bytes,2,opt,name=parent,proto3" json:"parent,omitempty"`
+	// Required. A human-readable name for the billing account.
+	DisplayName string `protobuf:"bytes,3,opt,name=display_name,json=displayName,proto3" json:"display_name,omitempty"`
+	// When the billing account was created.
+	CreateTime *timestamppb.Timestamp `protobuf:"bytes,5,opt,name=create_time,json=createTime,proto3" json:"create_time,omitempty"`
+	// When the billing account was last changed.
+	UpdateTime *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=update_time,json=updateTime,proto3" json:"update_time,omitempty"`
+	// A system-assigned identifier, unique for every billing account ever created. A billing
+	// account deleted and created again under the same organization gets a new one.
+	Uid string `protobuf:"bytes,7,opt,name=uid,proto3" json:"uid,omitempty"`
+	// The billing account's current version. Set it on update or delete to have the request
+	// refused with ABORTED when the account has changed since you read it.
+	Etag          string `protobuf:"bytes,8,opt,name=etag,proto3" json:"etag,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *BillingAccount) Reset() {
+	*x = BillingAccount{}
+	mi := &file_cbws_billing_v1alpha1_billing_account_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *BillingAccount) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*BillingAccount) ProtoMessage() {}
+
+func (x *BillingAccount) ProtoReflect() protoreflect.Message {
+	mi := &file_cbws_billing_v1alpha1_billing_account_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use BillingAccount.ProtoReflect.Descriptor instead.
+func (*BillingAccount) Descriptor() ([]byte, []int) {
+	return file_cbws_billing_v1alpha1_billing_account_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *BillingAccount) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *BillingAccount) GetParent() string {
+	if x != nil {
+		return x.Parent
+	}
+	return ""
+}
+
+func (x *BillingAccount) GetDisplayName() string {
+	if x != nil {
+		return x.DisplayName
+	}
+	return ""
+}
+
+func (x *BillingAccount) GetCreateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreateTime
+	}
+	return nil
+}
+
+func (x *BillingAccount) GetUpdateTime() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdateTime
+	}
+	return nil
+}
+
+func (x *BillingAccount) GetUid() string {
+	if x != nil {
+		return x.Uid
+	}
+	return ""
+}
+
+func (x *BillingAccount) GetEtag() string {
+	if x != nil {
+		return x.Etag
+	}
+	return ""
+}
+
 var File_cbws_billing_v1alpha1_billing_account_proto protoreflect.FileDescriptor
 
 const file_cbws_billing_v1alpha1_billing_account_proto_rawDesc = "" +
 	"\n" +
-	"+cbws/billing/v1alpha1/billing_account.proto\x12\x15cbws.billing.v1alpha1B\xca\x01\n" +
+	"+cbws/billing/v1alpha1/billing_account.proto\x12\x15cbws.billing.v1alpha1\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\x91\x03\n" +
+	"\x0eBillingAccount\x12\x18\n" +
+	"\x04name\x18\x01 \x01(\tB\x04\xe2A\x01\x03R\x04name\x12\x1c\n" +
+	"\x06parent\x18\x02 \x01(\tB\x04\xe2A\x01\x03R\x06parent\x12'\n" +
+	"\fdisplay_name\x18\x03 \x01(\tB\x04\xe2A\x01\x02R\vdisplayName\x12A\n" +
+	"\vcreate_time\x18\x05 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"createTime\x12A\n" +
+	"\vupdate_time\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampB\x04\xe2A\x01\x03R\n" +
+	"updateTime\x12\x16\n" +
+	"\x03uid\x18\a \x01(\tB\x04\xe2A\x01\x03R\x03uid\x12\x18\n" +
+	"\x04etag\x18\b \x01(\tB\x04\xe2A\x01\x01R\x04etag:f\xeaAc\n" +
+	"!billing.cbws.cloud/BillingAccount\x12>organizations/{organization}/billingAccounts/{billing_account}B\xca\x01\n" +
 	"\x19com.cbws.billing.v1alpha1B\x13BillingAccountProtoP\x01Z\"go.cbws.cloud/api/billing/v1alpha1\xa2\x02\x03CBX\xaa\x02\x15Cbws.Billing.V1alpha1\xca\x02\x15Cbws\\Billing\\V1alpha1\xe2\x02!Cbws\\Billing\\V1alpha1\\GPBMetadata\xea\x02\x17Cbws::Billing::V1alpha1b\x06proto3"
 
-var file_cbws_billing_v1alpha1_billing_account_proto_goTypes = []any{}
+var (
+	file_cbws_billing_v1alpha1_billing_account_proto_rawDescOnce sync.Once
+	file_cbws_billing_v1alpha1_billing_account_proto_rawDescData []byte
+)
+
+func file_cbws_billing_v1alpha1_billing_account_proto_rawDescGZIP() []byte {
+	file_cbws_billing_v1alpha1_billing_account_proto_rawDescOnce.Do(func() {
+		file_cbws_billing_v1alpha1_billing_account_proto_rawDescData = protoimpl.X.CompressGZIP(unsafe.Slice(unsafe.StringData(file_cbws_billing_v1alpha1_billing_account_proto_rawDesc), len(file_cbws_billing_v1alpha1_billing_account_proto_rawDesc)))
+	})
+	return file_cbws_billing_v1alpha1_billing_account_proto_rawDescData
+}
+
+var file_cbws_billing_v1alpha1_billing_account_proto_msgTypes = make([]protoimpl.MessageInfo, 1)
+var file_cbws_billing_v1alpha1_billing_account_proto_goTypes = []any{
+	(*BillingAccount)(nil),        // 0: cbws.billing.v1alpha1.BillingAccount
+	(*timestamppb.Timestamp)(nil), // 1: google.protobuf.Timestamp
+}
 var file_cbws_billing_v1alpha1_billing_account_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	1, // 0: cbws.billing.v1alpha1.BillingAccount.create_time:type_name -> google.protobuf.Timestamp
+	1, // 1: cbws.billing.v1alpha1.BillingAccount.update_time:type_name -> google.protobuf.Timestamp
+	2, // [2:2] is the sub-list for method output_type
+	2, // [2:2] is the sub-list for method input_type
+	2, // [2:2] is the sub-list for extension type_name
+	2, // [2:2] is the sub-list for extension extendee
+	0, // [0:2] is the sub-list for field type_name
 }
 
 func init() { file_cbws_billing_v1alpha1_billing_account_proto_init() }
@@ -47,12 +184,13 @@ func file_cbws_billing_v1alpha1_billing_account_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cbws_billing_v1alpha1_billing_account_proto_rawDesc), len(file_cbws_billing_v1alpha1_billing_account_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   0,
+			NumMessages:   1,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
 		GoTypes:           file_cbws_billing_v1alpha1_billing_account_proto_goTypes,
 		DependencyIndexes: file_cbws_billing_v1alpha1_billing_account_proto_depIdxs,
+		MessageInfos:      file_cbws_billing_v1alpha1_billing_account_proto_msgTypes,
 	}.Build()
 	File_cbws_billing_v1alpha1_billing_account_proto = out.File
 	file_cbws_billing_v1alpha1_billing_account_proto_goTypes = nil
