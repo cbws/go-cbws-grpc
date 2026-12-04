@@ -27,6 +27,7 @@ const (
 	IAMService_UpdateServiceAccount_FullMethodName    = "/cbws.iam.v1alpha1.IAMService/UpdateServiceAccount"
 	IAMService_DeleteServiceAccount_FullMethodName    = "/cbws.iam.v1alpha1.IAMService/DeleteServiceAccount"
 	IAMService_GenerateAccessToken_FullMethodName     = "/cbws.iam.v1alpha1.IAMService/GenerateAccessToken"
+	IAMService_GenerateIdToken_FullMethodName         = "/cbws.iam.v1alpha1.IAMService/GenerateIdToken"
 	IAMService_SignJwt_FullMethodName                 = "/cbws.iam.v1alpha1.IAMService/SignJwt"
 	IAMService_SignBlob_FullMethodName                = "/cbws.iam.v1alpha1.IAMService/SignBlob"
 	IAMService_ListServiceAccountKeys_FullMethodName  = "/cbws.iam.v1alpha1.IAMService/ListServiceAccountKeys"
@@ -73,6 +74,15 @@ type IAMServiceClient interface {
 	// one hour. Requires `iam.cbws.xyz/ServiceAccount/generateAccessToken` on
 	// the service account.
 	GenerateAccessToken(ctx context.Context, in *GenerateAccessTokenRequest, opts ...grpc.CallOption) (*GenerateAccessTokenResponse, error)
+	// Generates an OpenID Connect ID token for a service account, which proves
+	// the account's identity to a verifier outside CBWS. The token is signed by
+	// `https://accounts.cbws.cloud/`, and a verifier checks it against that
+	// issuer's OIDC discovery document. It does not let its holder call CBWS
+	// APIs as the account.
+	//
+	// Requires `iam.cbws.xyz/ServiceAccount/generateIdToken` on the service
+	// account, unless the caller is that service account.
+	GenerateIdToken(ctx context.Context, in *GenerateIdTokenRequest, opts ...grpc.CallOption) (*GenerateIdTokenResponse, error)
 	// Signs a JWT with one of the service account's system-managed keys, so
 	// that it verifies against the account's published key set. Requires
 	// `iam.cbws.xyz/ServiceAccount/signJwt` on the service account.
@@ -201,6 +211,16 @@ func (c *iAMServiceClient) GenerateAccessToken(ctx context.Context, in *Generate
 	return out, nil
 }
 
+func (c *iAMServiceClient) GenerateIdToken(ctx context.Context, in *GenerateIdTokenRequest, opts ...grpc.CallOption) (*GenerateIdTokenResponse, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(GenerateIdTokenResponse)
+	err := c.cc.Invoke(ctx, IAMService_GenerateIdToken_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *iAMServiceClient) SignJwt(ctx context.Context, in *SignJwtRequest, opts ...grpc.CallOption) (*SignJwtResponse, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(SignJwtResponse)
@@ -317,6 +337,15 @@ type IAMServiceServer interface {
 	// one hour. Requires `iam.cbws.xyz/ServiceAccount/generateAccessToken` on
 	// the service account.
 	GenerateAccessToken(context.Context, *GenerateAccessTokenRequest) (*GenerateAccessTokenResponse, error)
+	// Generates an OpenID Connect ID token for a service account, which proves
+	// the account's identity to a verifier outside CBWS. The token is signed by
+	// `https://accounts.cbws.cloud/`, and a verifier checks it against that
+	// issuer's OIDC discovery document. It does not let its holder call CBWS
+	// APIs as the account.
+	//
+	// Requires `iam.cbws.xyz/ServiceAccount/generateIdToken` on the service
+	// account, unless the caller is that service account.
+	GenerateIdToken(context.Context, *GenerateIdTokenRequest) (*GenerateIdTokenResponse, error)
 	// Signs a JWT with one of the service account's system-managed keys, so
 	// that it verifies against the account's published key set. Requires
 	// `iam.cbws.xyz/ServiceAccount/signJwt` on the service account.
@@ -402,6 +431,9 @@ func (UnimplementedIAMServiceServer) DeleteServiceAccount(context.Context, *Dele
 }
 func (UnimplementedIAMServiceServer) GenerateAccessToken(context.Context, *GenerateAccessTokenRequest) (*GenerateAccessTokenResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method GenerateAccessToken not implemented")
+}
+func (UnimplementedIAMServiceServer) GenerateIdToken(context.Context, *GenerateIdTokenRequest) (*GenerateIdTokenResponse, error) {
+	return nil, status.Error(codes.Unimplemented, "method GenerateIdToken not implemented")
 }
 func (UnimplementedIAMServiceServer) SignJwt(context.Context, *SignJwtRequest) (*SignJwtResponse, error) {
 	return nil, status.Error(codes.Unimplemented, "method SignJwt not implemented")
@@ -552,6 +584,24 @@ func _IAMService_GenerateAccessToken_Handler(srv interface{}, ctx context.Contex
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(IAMServiceServer).GenerateAccessToken(ctx, req.(*GenerateAccessTokenRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _IAMService_GenerateIdToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GenerateIdTokenRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(IAMServiceServer).GenerateIdToken(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: IAMService_GenerateIdToken_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(IAMServiceServer).GenerateIdToken(ctx, req.(*GenerateIdTokenRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -730,6 +780,10 @@ var IAMService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GenerateAccessToken",
 			Handler:    _IAMService_GenerateAccessToken_Handler,
+		},
+		{
+			MethodName: "GenerateIdToken",
+			Handler:    _IAMService_GenerateIdToken_Handler,
 		},
 		{
 			MethodName: "SignJwt",
