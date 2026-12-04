@@ -34,7 +34,8 @@ type CreateProjectRequest struct {
 	// `//organizations.cloudbear.nl/organizations/{organization}`, or a folder
 	// in it, in the form `folders/{folder}` or
 	// `//projects.cbws.xyz/folders/{folder}`. A folder that does not exist
-	// fails with NOT_FOUND.
+	// fails with NOT_FOUND. The resource reference names only the
+	// organization type, because it can name one type; a folder is valid too.
 	Parent string `protobuf:"bytes,1,opt,name=parent,proto3" json:"parent,omitempty"`
 	// Required. The ID of the project, without the `projects/` prefix, such
 	// as `my-project`. It is unique across CBWS and cannot be changed. It is
@@ -528,9 +529,10 @@ var File_cbws_projects_v1alpha1_projects_proto protoreflect.FileDescriptor
 
 const file_cbws_projects_v1alpha1_projects_proto_rawDesc = "" +
 	"\n" +
-	"%cbws/projects/v1alpha1/projects.proto\x12\x16cbws.projects.v1alpha1\x1a'cbws/iam/options/v1alpha1/options.proto\x1a%cbws/iam/policy/v1alpha1/policy.proto\x1a/cbws/iam/policy/v1alpha1/request_response.proto\x1a$cbws/projects/v1alpha1/project.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a#google/longrunning/operations.proto\x1a google/protobuf/field_mask.proto\"\x8f\x01\n" +
-	"\x14CreateProjectRequest\x12\x1c\n" +
-	"\x06parent\x18\x01 \x01(\tB\x04\xe2A\x01\x02R\x06parent\x12\x18\n" +
+	"%cbws/projects/v1alpha1/projects.proto\x12\x16cbws.projects.v1alpha1\x1a'cbws/iam/options/v1alpha1/options.proto\x1a%cbws/iam/policy/v1alpha1/policy.proto\x1a/cbws/iam/policy/v1alpha1/request_response.proto\x1a$cbws/projects/v1alpha1/project.proto\x1a\x1cgoogle/api/annotations.proto\x1a\x17google/api/client.proto\x1a\x1fgoogle/api/field_behavior.proto\x1a\x19google/api/resource.proto\x1a#google/longrunning/operations.proto\x1a google/protobuf/field_mask.proto\"\xbb\x01\n" +
+	"\x14CreateProjectRequest\x12H\n" +
+	"\x06parent\x18\x01 \x01(\tB0\xe2A\x01\x02\xfaA)\n" +
+	"'organizations.cloudbear.nl/OrganizationR\x06parent\x12\x18\n" +
 	"\x04name\x18\x02 \x01(\tB\x04\xe2A\x01\x02R\x04name\x12?\n" +
 	"\aproject\x18\x03 \x01(\v2\x1f.cbws.projects.v1alpha1.ProjectB\x04\xe2A\x01\x01R\aproject\"]\n" +
 	"\x13ListProjectsRequest\x12!\n" +
