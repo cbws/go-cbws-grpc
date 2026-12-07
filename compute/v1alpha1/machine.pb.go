@@ -209,6 +209,11 @@ type Machine struct {
 	// to the permission on the machine. The account may live in another project, provided that
 	// project's owner allows the Compute service agent of the machine's project to generate access
 	// tokens for it.
+	//
+	// After create, it is changed with UpdateMachine, which needs
+	// `compute.cbws.cloud/Machine/setServiceAccount` on the machine and refuses with
+	// `FAILED_PRECONDITION` unless the machine is stopped. Clearing it needs no permission on the
+	// account the machine ran as.
 	ServiceAccount string `protobuf:"bytes,18,opt,name=service_account,json=serviceAccount,proto3" json:"service_account,omitempty"`
 	// The current state of the machine. Unset when the request's read mask
 	// leaves out `status`.

@@ -29,6 +29,7 @@ const (
 	ComputeService_ResetMachine_FullMethodName          = "/cbws.compute.v1alpha1.ComputeService/ResetMachine"
 	ComputeService_ReinstallMachine_FullMethodName      = "/cbws.compute.v1alpha1.ComputeService/ReinstallMachine"
 	ComputeService_ResizeMachine_FullMethodName         = "/cbws.compute.v1alpha1.ComputeService/ResizeMachine"
+	ComputeService_UpdateMachine_FullMethodName         = "/cbws.compute.v1alpha1.ComputeService/UpdateMachine"
 	ComputeService_DeleteMachine_FullMethodName         = "/cbws.compute.v1alpha1.ComputeService/DeleteMachine"
 	ComputeService_ListMachineTypes_FullMethodName      = "/cbws.compute.v1alpha1.ComputeService/ListMachineTypes"
 	ComputeService_GetMachineType_FullMethodName        = "/cbws.compute.v1alpha1.ComputeService/GetMachineType"
@@ -70,6 +71,11 @@ type ComputeServiceClient interface {
 	// Changes a machine to another machine type in the same zone. The machine
 	// is turned off and on again.
 	ResizeMachine(ctx context.Context, in *ResizeMachineRequest, opts ...grpc.CallOption) (*longrunningpb.Operation, error)
+	// Changes the fields of a machine that the update mask names. Only
+	// `service_account` can be changed, and only while the machine is stopped.
+	// The operation is finished when it is returned, and its response is the
+	// updated machine.
+	UpdateMachine(ctx context.Context, in *UpdateMachineRequest, opts ...grpc.CallOption) (*longrunningpb.Operation, error)
 	// Deletes a machine and its disk.
 	DeleteMachine(ctx context.Context, in *DeleteMachineRequest, opts ...grpc.CallOption) (*longrunningpb.Operation, error)
 	// Lists the machine types offered in a zone, or in every zone.
@@ -193,6 +199,16 @@ func (c *computeServiceClient) ResizeMachine(ctx context.Context, in *ResizeMach
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(longrunningpb.Operation)
 	err := c.cc.Invoke(ctx, ComputeService_ResizeMachine_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *computeServiceClient) UpdateMachine(ctx context.Context, in *UpdateMachineRequest, opts ...grpc.CallOption) (*longrunningpb.Operation, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(longrunningpb.Operation)
+	err := c.cc.Invoke(ctx, ComputeService_UpdateMachine_FullMethodName, in, out, cOpts...)
 	if err != nil {
 		return nil, err
 	}
@@ -328,6 +344,11 @@ type ComputeServiceServer interface {
 	// Changes a machine to another machine type in the same zone. The machine
 	// is turned off and on again.
 	ResizeMachine(context.Context, *ResizeMachineRequest) (*longrunningpb.Operation, error)
+	// Changes the fields of a machine that the update mask names. Only
+	// `service_account` can be changed, and only while the machine is stopped.
+	// The operation is finished when it is returned, and its response is the
+	// updated machine.
+	UpdateMachine(context.Context, *UpdateMachineRequest) (*longrunningpb.Operation, error)
 	// Deletes a machine and its disk.
 	DeleteMachine(context.Context, *DeleteMachineRequest) (*longrunningpb.Operation, error)
 	// Lists the machine types offered in a zone, or in every zone.
@@ -393,6 +414,9 @@ func (UnimplementedComputeServiceServer) ReinstallMachine(context.Context, *Rein
 }
 func (UnimplementedComputeServiceServer) ResizeMachine(context.Context, *ResizeMachineRequest) (*longrunningpb.Operation, error) {
 	return nil, status.Error(codes.Unimplemented, "method ResizeMachine not implemented")
+}
+func (UnimplementedComputeServiceServer) UpdateMachine(context.Context, *UpdateMachineRequest) (*longrunningpb.Operation, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateMachine not implemented")
 }
 func (UnimplementedComputeServiceServer) DeleteMachine(context.Context, *DeleteMachineRequest) (*longrunningpb.Operation, error) {
 	return nil, status.Error(codes.Unimplemented, "method DeleteMachine not implemented")
@@ -603,6 +627,24 @@ func _ComputeService_ResizeMachine_Handler(srv interface{}, ctx context.Context,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(ComputeServiceServer).ResizeMachine(ctx, req.(*ResizeMachineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _ComputeService_UpdateMachine_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(UpdateMachineRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(ComputeServiceServer).UpdateMachine(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: ComputeService_UpdateMachine_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(ComputeServiceServer).UpdateMachine(ctx, req.(*UpdateMachineRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -829,6 +871,10 @@ var ComputeService_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResizeMachine",
 			Handler:    _ComputeService_ResizeMachine_Handler,
+		},
+		{
+			MethodName: "UpdateMachine",
+			Handler:    _ComputeService_UpdateMachine_Handler,
 		},
 		{
 			MethodName: "DeleteMachine",
