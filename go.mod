@@ -11,11 +11,13 @@ require (
 	google.golang.org/protobuf v1.36.12
 )
 
-require google.golang.org/genproto v0.0.0-20241118233622-e639e219e697
+require (
+	google.golang.org/genproto v0.0.0-20241118233622-e639e219e697
+	google.golang.org/genproto/googleapis/rpc v0.0.0-20261019180522-ce908d29299b
+)
 
 require (
 	golang.org/x/net v0.57.0 // indirect
 	golang.org/x/sys v0.47.0 // indirect
 	golang.org/x/text v0.40.0 // indirect
-	google.golang.org/genproto/googleapis/rpc v0.0.0-20261019180522-ce908d29299b // indirect
 )
